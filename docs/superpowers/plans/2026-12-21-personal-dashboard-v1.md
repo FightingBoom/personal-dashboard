@@ -561,7 +561,7 @@ export function ModulePanel<T>(props: { mod: Module<T>; onRetry: () => void; chi
 ## Execution notes
 
 - 本地仓库已经重建为干净历史：**不要**再引入任何个人数据、真实笔记文本、真实任务名、真实统计数字或旧 git 历史。`docs/data-sources.md` 只留通用接口说明。
-- 提交作者已设为 GitHub noreply（`FightingBoom@users.noreply.github.com`）。公开前仍按 spec §10 的检查单再扫一遍。
+- 提交作者已设为账号的 GitHub noreply（`39399368+FightingBoom@users.noreply.github.com`；账号设置里给出的那个）。公开前仍按 spec §10 的检查单再扫一遍。
 - 每个 Task 的 commit message 仅作建议；真正要以 `git add` 具体列出的文件为准，避免把 `data/` / `.env` / screenshots 以外的临时文件 commit 进去。
 - 如果某一步的测试先 PASS，说明写测试前已经实现 — 回去把实现删掉重走 TDD，或至少确认断言真的会失败。
 - 完成后先给对方（和另一个审核 agent）看：设计 → 原型 → 本计划 → 实现 diff。不要自行开始执行；等用户选择执行方式并确认本计划。

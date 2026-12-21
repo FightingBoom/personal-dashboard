@@ -315,7 +315,7 @@ interface TodayResponse {
 **分界线是「仓库公开」，不是 GitHub Release。** 一旦 public，git 历史和提交作者信息都可见；tag / Release 只是版本标记。个人自用的数据不用从你电脑上「清除」——它们本来就不该进仓库。
 
 - **干净历史**：本仓库在 2026-12-21 重建过；之前的个人探查笔记和旧提交没有带进新仓库。以后也不提交真实个人内容。
-- **规矩**：凭据只在 `~/.env` / 本地 config；`data/`、`.env` 都进 `.gitignore`；代码里不硬编码清单名、书名、标签、用户名。提交作者用 GitHub noreply 邮箱（`<username>@users.noreply.github.com`），不要用真实邮箱。
+- **规矩**：凭据只在 `~/.env` / 本地 config；`data/`、`.env` 都进 `.gitignore`；代码里不硬编码清单名、书名、标签、用户名。提交作者用 GitHub 账号设置里提供的 noreply 邮箱（`<ID>+<username>@users.noreply.github.com`），不要用真实邮箱。
 - **给别人用**：README 写清安装 `dida` CLI 并登录、各自的 WeRead key 与 flomo token、`.env.example`、`npm install && npm run dev`
 - **demo 模式**：`npm run dev:demo` 用 `fixtures/demo/` 的合成数据看完整页面，截图 / 文档 / 测试都用它
 - **公开前检查单**：扫全部历史里的密钥与个人信息（含作者邮箱）；截图与 fixture 都是假的；README、`.env.example`、LICENSE 齐全；万一真漏过 token 就立刻去吊销
