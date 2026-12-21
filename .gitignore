@@ -1,0 +1,28 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# build output
+dist/
+build/
+out/
+.next/
+
+# local env / secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# logs / temp / cache
+*.log
+*.tmp
+.cache/
+
+# local runtime data (snapshots etc.)
+/data/
