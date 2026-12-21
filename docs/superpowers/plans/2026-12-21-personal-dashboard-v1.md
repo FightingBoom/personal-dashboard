@@ -402,6 +402,7 @@ export function createApp(deps: { board: BoardService; config: AppConfig; static
   - Host 校验：不用 `localhost`/`127.0.0.1` 的 Host 返回 403；开发时 Vite proxy 的 changeOrigin 要把它变成 `127.0.0.1:4317`。
   - production 时 `createApp` 的 `staticDir` 挂 `@hono/node-server/serve-static`，非 `/api/*` fallback 到 `index.html`（SPA）；找不到 dist 时给出清楚 console 提示而不是崩。
 - `server/index.ts`：创建 `loadConfig()`、真实 `dida/weread/flomo/snapshots` 依赖、`createBoardService`、`createApp`，`serve({fetch: app.fetch, hostname:"127.0.0.1", port: config.port})`；日志只打印 URL，不打印凭据。
+- `server/index.ts` 的本地数据目录：`path.resolve(process.env.DASHBOARD_DATA_DIR ?? "data")`；测试和 demo 不写真实 `data/`。
 - **注意**：日期边界的错误可能在多数实现里差 8 小时；Task 1/2 的测试已固定。
 
 **Steps:**
@@ -508,6 +509,7 @@ export function ModulePanel<T>(props: { mod: Module<T>; onRetry: () => void; chi
 - `web/src/lib/date.ts`: `addDays(date: string, days: number): string` 与 `weekStartOf(date: string): string` 的纯前端版本（不依赖服务器时区，只做 YYYY-MM-DD 的 UTC 数学）。
 - `WeeklyView` props 包含 `weekStart?: string`、`onWeekChange: (weekStart:string)=>void`（或等价）；根据 `WeeklyData.isCurrent` 决定「下一周」禁用。
 - 展示：四个 stat cards（完成任务 / 阅读时长 / 阅读天数 / 随手记）；阅读每日柱图（7 天，0 值低线）；`topBooks` 最多三本（书名/作者/秒 → 分钟/进度条）；`byProject` 的分布条 + legend；每周 flomo 笔记；`isComplete=false` 时标题区显示「截至 MM-DD」且不显示本地周同比；`isComplete=true` 时显示与上一完整周的对比（任务用 previousCount，阅读用 previousTotalSeconds，`previousTotalSeconds===0` 时不能除零 → show "—"）。
+- `reading.compare` 不为 null 时按「微信读书 · 日均较上期 ±x%」单独标注（它是微信读书的日均口径），不能把它当作本地周同比。
 - 切换周：`prevWeek = addDays(currentWeekStart,-7)`；`nextWeek=addDays(currentWeekStart,7)`，只有当前不是 `isCurrent` 才能点下一周。切换时用 `refresh:false`；UI 保留 loading 状态。
 - 所有「较上周」不能显示负数/NaN；没有数据就隐藏对比。
 
