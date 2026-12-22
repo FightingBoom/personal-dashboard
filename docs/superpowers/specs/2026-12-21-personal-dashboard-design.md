@@ -1,7 +1,7 @@
 # 个人看板 — 设计文档
 
 日期：2026-12-21
-状态：已确认（2026-12-21）；2026-12-22 按评审修订
+状态：已确认（2026-12-21）；2026-12-22 / 12-23 按评审修订
 
 ## 1. 为什么要做
 
@@ -47,8 +47,8 @@
 
 - 机器：macOS；Node v26.8.2；npm 11.19.1（无 pnpm）；Git 2.39.5；时区 Asia/Shanghai
 - **滴答清单**：通过 `dida` CLI 访问（需先完成 OAuth 登录），支持 JSON 输出
-  - `task filter` 的 `--start-date/--end-date` 按 **dueDate** 过滤；`task completed` 按 **completedTime** 过滤
-  - 时间参数要带偏移（如 `2026-12-19T16:00:00+0000`）；全天任务的 dueDate 是前一天 16:00Z，即当天 00:00 CST
+  - `task filter` 的 `--start-date/--end-date` 按原始 **dueDate** 过滤；`task completed` 按原始 **completedTime** 过滤（规范化后的 `Task` 字段叫 `dueAt` / `completedAt`）
+  - 时间参数要带偏移（如 `2026-12-19T16:00:00+0000`）；全天任务的原始 dueDate 是前一天 16:00Z，即当天 00:00 CST（规范化为 `dueAt`）
 - **flomo**：托管 MCP `https://flomoapp.com/mcp`（streamable HTTP）；Bearer token 由 `flomo_mcp_token` 提供（环境变量或 `~/.env`）
   - `get_daily_review` 返回的是一组**历史笔记**，没有「回顾日期」字段
   - 部分条目 `content_truncated=true`；需要全文时用 `memo_batch_get` 按 id 取（每批最多 10 个）
@@ -79,6 +79,8 @@
 
 三个 Tab：`今天`（早）、`回顾`（晚）、`周报`（周）。默认落在「今天」。**不按系统时间自动跳 Tab**，免得早上想看回顾还要切回来。
 
+「今天」这个 Tab 全天都能打开，主标题不用固定时段的问候：今天页用中性的「今天。」，回顾页用「回看今天。」（不写「早上好」）。
+
 主容器最大宽度 1180px（左右内边距 32px）；桌面端两栏（主栏约 2/3 + 侧栏约 1/3，gap 24px），980px 以下收成单栏。卡片式；文字优先、数字大一点、少装饰。具体视觉在可点的 HTML 原型里确认。
 
 **列表上限**：任务列表（今天到期、已逾期、今日完成）默认各显示前 5 条，超出折叠为「还有 N 件 · 展开」；展开后显示全部，可收起。避免积压的逾期把「今天要做」淹没。
@@ -91,9 +93,9 @@
 
 三个数字块：
 
-- 「今天到期」：`status=0` 且 `dueDate` 落在今天的任务
-- 「已逾期」：`status=0` 且 `dueDate` 早于今天零点
-- 「今日已完成」：`completedTime` 落在今天的任务
+- 「今天到期」：`status=0` 且 `dueAt` 落在今天的任务
+- 「已逾期」：`status=0` 且 `dueAt` 早于今天零点
+- 「今日已完成」：`completedAt` 落在今天的任务
 
 列表先列逾期，再列今天到期。每条显示：标题、所属清单（带颜色点）、优先级、时间（有具体时间显示 HH:mm，全天显示「全天」）。勾选框只作视觉标识，不可点击完成。
 
@@ -122,8 +124,8 @@
 
 v1 只展示今天，不做日期切换。底部的每日回顾就是今天这一份快照。
 
-- **今天完成**：`completedTime` 落在今天的所有任务（不限 dueDate）。数量 + 列表：标题、清单、完成时间 HH:mm、优先级。排序按完成时间。列表默认前 5 条，超出「还有 N 件 · 展开」。空状态「今天还没有完成的任务」。
-- **今天读了**：今日秒数 + 「本周累计 X · 已读 N 天」+ 本周读得最多的一本。
+- **今天完成**：`completedAt` 落在今天的所有任务（不限 `dueAt`）。数量 + 列表：标题、清单、完成时间 HH:mm、优先级。排序按完成时间。列表默认前 5 条，超出「还有 N 件 · 展开」。空状态「今天还没有完成的任务」。
+- **今天读了**：今日秒数 + 「本周累计 X · 已读 N 天」+ 本周读得最多的一本。**与「今天」视图共用同一条零值规则**：本周 `totalSeconds === 0` 时显示「本周还没开始读」，不显示已读 0 天 / 0 分钟；本周有数据但今天为 0 时，今日部分写「今天还没读」。
 - **今天记了**：`memo_search` 查当天新建的 flomo 笔记（时间、正文、标签）。空状态「今天没有记 flomo」。
 - 底部保留与「今天」相同的每日回顾（同一份快照）。
 
@@ -163,20 +165,20 @@ v1 只展示今天，不做日期切换。底部的每日回顾就是今天这�
 ```
 personal-dashboard/
   server/
-    index.ts             Hono 路由、静态资源、Host 校验
+    app.ts               Hono 路由、Host 校验
+    index.ts             启动、静态资源
     config.ts            环境变量、时区、端口
-    sources/dida.ts
-    sources/weread.ts
-    sources/flomo.ts
-    domain/tasks.ts      日期窗口、任务归类
-    domain/reading.ts    时长格式化、日桶
-    domain/weekly.ts
+    sources/{dida,weread,flomo,errors}.ts
+    domain/{time,tasks,reading,memo-html}.ts
+    services/{board,review}.ts
     snapshots.ts
-    types.ts
+  shared/types.ts        全栈类型契约（唯一来源）
+  shared/format.ts       时长格式化
   web/
     index.html
-    src/main.tsx, App.tsx, views/, components/, styles/
-  shared/types.ts
+    src/{main,App,api}.tsx …
+    src/{views,components,lib}/…
+    src/styles.css
   tests/                 fixture 单测
   fixtures/demo/         假数据（可公开）
   docs/
@@ -202,7 +204,7 @@ personal-dashboard/
 - 用 `execFile`（不走 shell）调 `dida`，15s 超时
 - 需要：`project list --json`（缓存）、`task filter --status 0 --json`（算逾期 / 今日到期）、`task completed --start-date ... --end-date ... --json`
 - 把本地日的起止转成 API 要的带偏移时间；不能直接把日期字符串丢给 API（实测会 500）
-- 任务规范化：`id, title, project{id,name,color}, priority, dueDate, isAllDay, completedTime, status`
+- 任务规范化：把原始 `dueDate` / `completedTime` 转成 `dueAt` / `completedAt`（ISO UTC），输出 `id, title, project{id,name,color}, priority, dueAt, isAllDay, completedAt, status`
 - 清单名查不到时显示「未分类」；输出解析失败当作一个来源错误
 
 **weread.ts**
@@ -263,10 +265,10 @@ interface TodayResponse {
 
 - 所有「今天 / 昨天 / 本周」都按 `DASHBOARD_TZ`（默认 Asia/Shanghai），不按任务的 timeZone
 - 今天 = 本地日 00:00–24:00；本周 = 周一 00:00 起，到周日结束
-- 今日到期 = dueDate 换算到本地日期等于今天 且 status=0
-- 逾期 = status=0 且 dueDate < 今天 00:00
-- 今日完成 = completedTime 在今天的区间（不论 dueDate）
-- 本周完成 = completedTime 在本周区间
+- 今日到期 = `dueAt` 换算到本地日期等于今天 且 status=0
+- 逾期 = status=0 且 `dueAt` < 今天 00:00
+- 今日完成 = `completedAt` 在今天的区间（不论 `dueAt`）
+- 本周完成 = `completedAt` 在本周区间
 - 今日阅读 = 当前周 `readTimes` 今天的桶；本周阅读 = `totalReadTime`；已读天数 = `readDays`
 - 完整周 = `weekEnd < 今天`；周日白天仍是当前周（`isComplete=false`），标题要写「截至」。
 - **两套对比不可混用**：本地周同比只用于完整周，比较对象是上一完整周（完成任务数、`totalReadTime` 总时长）；WeRead 的 `compare` 是「日均较上期」，只在界面上写「微信读书 · 日均较上期」。
@@ -310,6 +312,8 @@ interface TodayResponse {
 **已定**：本地 Web；三个视图；只读三条来源；时区口径；每日回顾按天快照；可开源分层；无 AI 总结；无账号。
 
 **2026-12-22 评审后定**：不加载封面图（书名首字占位）；不改成滚动 7 天，阅读零值用专属空态；任务列表默认最多 5 条；删掉书下进度条；回顾补优先级和本周读得最多；周报补按天完成任务柱图；当前周（含周日）标「截至」、不显示本地周同比；`compare` 只叫「微信读书 · 日均较上期」；快照前补齐全文。
+
+**2026-12-23 复核后定**：回顾页的「今天读了」与今天页共用阅读零值规则（`totalSeconds === 0` → 「本周还没开始读」）；主标题不用固定时段问候（用中性的「今天。」/「回看今天。」）；文档里的目录与字段名统一为实施计划口径（`shared/types.ts`、`domain/{time,tasks,reading}`、`dueAt` / `completedAt`）；原型加 `?state=zero` 零值预览和截图。
 
 **留给实现者**：组件拆分、API 精确字段、缓存实现、图表细节、文案微调。
 

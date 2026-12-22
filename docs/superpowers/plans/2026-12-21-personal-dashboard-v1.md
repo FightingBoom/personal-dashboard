@@ -409,11 +409,11 @@ export function createApp(deps: { board: BoardService; config: AppConfig; static
 **Steps:**
 
 - [ ] **Step 1: 写 `tests/board.test.ts`（fake dida/weread/flomo/snapshots + 固定 now）**
-  - 全部 ok：today 三段结构正确，`date` = 固定今天；weekly 的 `isComplete` / `isCurrent` 在周日 vs 周一不同。
+  - 全部 ok：today 三段结构正确，`date` = 固定今天；`2026-12-20`（周日）调 `weekly(weekStart: "2026-12-14")` 时 `isComplete === false`、`isCurrent === true`、`previousCount === null`（**周日当天仍是当前周**）。
   - dida.listOpen reject → `tasks.status === "error"`，`reading/review` 仍 ok；`error.message` 不含模拟的 `WEREAD_API_KEY=secret`。
   - 无任何数据（空数组）仍返回 ok，tasks: today []/overdue []/completedCount 0，reading 的 topBooks [] / compare null，review memos []。
   - 同日期连调两次 today 只让 dida.listOpen 调 1 次；第二次 `refresh:true` 会再调。
-  - 周日调 today 的 weekStart 是周一；调用 weekly 时 `isComplete` 为 true 且 previousCount 有值；周中 `isComplete=false` 且 previousCount=null。
+  - 周日调 today 的 weekStart 是周一；把 now 推到下周一 `2026-12-21` 再调同一 `weekly(weekStart: "2026-12-14")`，才 `isComplete === true`、`previousCount` 有值，且 `isCurrent === false`。周中（例如 12-16）同样 `isComplete === false`、`previousCount === null`。
 - [ ] **Step 2: 写 `tests/app.test.ts`** using `app.request("http://localhost:4317/api/today?...")`
   - `/api/health` 返回 configured booleans；`/api/today` 默认 date 来自 board；`/api/weekly?weekStart=...` 传参；无效 date / 非周一 weekStart → 400；Host `evil.example` → 403；`?refresh=1` 传到 board 的 `refresh:true`。
 - [ ] **Step 3: 跑测试 FAIL** → `npx vitest run tests/board.test.ts tests/app.test.ts`
@@ -463,6 +463,7 @@ export function ModulePanel<T>(props: { mod: Module<T>; onRetry: () => void; chi
 - **列表上限**：`today` / `overdue` 列表默认先显示 5 条（一个 `capList(items, 5)` 纯函数），超出显示「还有 N 件 · 展开」；展开剩余后可收起，`completedCount` 仍显示总数。`ReviewView` 的 completedTasks 同样适用。
 - **阅读卡文案**：`reading.compare` 只能渲染成「微信读书 · 日均较上期 ±x%」，**不得**出现「较上周」这类总时长对比字眼；`compare === null` 就不显示。
 - **零值状态**：`reading.totalSeconds === 0` 时标题显示「本周还没开始读」，隐藏 0 值柱图与「读过 0 天」；不要只渲染一组 0。周报仍按自然周。
+- **问候语**：原型里的「早上好」改成中性的「今天。」（回顾页「回看今天。」）；「今天」这个 Tab 全天都可用，不能写死某个时段的问候。
 - `ReviewSection`: 默认显示前 3 条，按钮「展开全部 N 条」；点开后渲染全部并改「收起」；`aria-expanded`；每天同快照会自然一致。`contentHtml` 用 `dangerouslySetInnerHTML`（服务端已 sanitize）。`原文` 链接用 `memo.url`（http/https 才给 href，否则不可点文字）。
 - 视觉严格跟 prototype 的：纸色 `--paper:#f4efe4`、`--surface:#fffdf7`、`--ink:#1e2721`、`--green:#2e5d49`、衬线大标题 `(clamp 52–86px)`、圆角 24px 卡片、标签胶囊、14–17px 正文；`prefers-reduced-motion` 关闭动画。
 - 响应式沿用原型断点（约 980 / 820 / 580px）。
@@ -476,6 +477,7 @@ export function ModulePanel<T>(props: { mod: Module<T>; onRetry: () => void; chi
   - **列表上限**：7 条 overdue 的 fixture 第一次只渲染 5 条 +「还有 2 件 · 展开」；点击后 7 条都可见。
   - **compare 标签**：fixture `compare: 0.24` 的渲染包含「微信读书 · 日均较上期」且不包含「较上周」。
   - **零值**：fixture `totalSeconds: 0` 的渲染包含「本周还没开始读」，不包含「读过 0 天」。
+  - **问候语**：渲染结果不包含「早上好」；含中性的「今天。」。
 - [ ] **Step 2: 跑测试 FAIL** → `npx vitest run tests/web-api.test.ts tests/view-routing.test.ts tests/today-view.test.tsx`
 - [ ] **Step 3: 实现 API client、App、TodayView 与组件；CSS 从 prototype 搬过来**
 - [ ] **Step 4: `npm test` PASS、`npm run typecheck` PASS、`npm run build` PASS；用浏览器手动走查今天视图和空 / 错状态**
@@ -494,10 +496,12 @@ export function ModulePanel<T>(props: { mod: Module<T>; onRetry: () => void; chi
 - 复用 `ModulePanel` / `ReviewSection` / `formatDuration`。
 - 渲染 `ReviewData`：`completedTasks`（标题、清单、HH:mm 完成时间、**优先级**；count；默认前 5 条，超出「还有 N 件 · 展开」）、`readingToday`（大号今日分钟；本周累计 + 已读天数 + **本周读得最多的一本**），`notesToday`（09:40 样式时间、正文、tags；空→「今天没有记 flomo」），`review`（与今天同一份快照）。
 - 空状态文案：「今天还没有完成的任务」「今天没有记 flomo」。
+- **零值**：`readingToday.totalSeconds === 0` 时与「今天」视图共用同一条规则：显示「本周还没开始读」，不显示「已读 0 天」/「0 分钟」。
 
 **Steps:**
 
 - [ ] **Step 1: 写失败测试**：用合成 ReviewData 渲染，断言 "今天完成" / "今天读了" / "今天记了" / 「早上翻到的那几段」文案；断言完成项时间 "14:30"、优先级例如「高」和「本周读得最多」；6 条 completed 时只显示 5 条 +「还有 1 件 · 展开」；`notesToday: []` 显示空状态；`completedTasks.status:"error"` 时只那块显示错误，别的仍在。
+- 零值：`readingToday.totalSeconds === 0` 的 fixture 出现「本周还没开始读」，不出现「已读 0 天」。
 - [ ] **Step 2: FAIL** → `npx vitest run tests/review-view.test.tsx`
 - [ ] **Step 3: 实现** + App 接线
 - [ ] **Step 4: PASS + typecheck + build + 手动走查 / 对比 `docs/prototype/screenshots/review-1440.png`**
