@@ -178,7 +178,7 @@ export function buildReadingSummary(raw: WereadWeekDetail, opts: { weekStart: st
 - `classifyTodayTasks`: `today` = status 0 且本地日期(dueAt)==date（按优先级的稳定排序：高→低）；`overdue` = status 0 且 dueAt 的本地日期 < date；`completedCount` = status 2 且完成时间本地日期 == date。status -1 永远忽略；无 dueAt 的 open 任务既不在 today 也不在 overdue。
 - `completedTasksOn`: 返回 status 2 且 completedAt 在 date 的列表，按 completedAt 升序，`count = tasks.length`。
 - `weeklyTaskSummary`: `byDay` 固定 7 个数字（index 0 是 weekStart 周一）；`byProject` 按 count 降序、同数按名字；`previousCount` 原样带出；`tasks` 按 completedAt 升序。
-- `buildReadingSummary`: 把 `readTimes` 的数字 key（unix 秒）转成 `localDateOf(..., tz)` 的日期桶，补齐 7 个日期为 0；`todaySeconds` 从 daily 取 `opts.today`；`topBooks` 从 `readLongest` 取最多 3 条，书名/作者从 `book` 或 `albumInfo` 取，link 只用 `book.readerLink || book.deepLink || null`；`notesCount = shareInfo?.notesCount ?? 0`；`compare = raw.compare ?? null`；`previousTotalSeconds: null`（周报服务会另填）。
+- `buildReadingSummary`: 把 `readTimes` 的数字 key（unix 秒）转成 `localDateOf(..., tz)` 的日期桶，补齐 7 个日期为 0；`todaySeconds` 从 daily 取 `opts.today`；`topBooks` 从 `readLongest` 取最多 3 条，书名/作者从 `book` 或 `albumInfo` 取，link 只用 `book.readerLink || book.deepLink || null`；`notesCount = shareInfo?.notesCount ?? 0`；`compare = raw.compare ?? null`；`previousTotalSeconds: null`（周报服务会另填）。**`compare` 只代表微信读书的日均较上期，不能当总时长周同比用**；总时长周同比只能来自周报的 `previousTotalSeconds`。
 
 **WereadWeekDetail**（`server/sources/weread.ts` 会产出的原始最小字段，供本任务测试构造）：
 
@@ -353,6 +353,7 @@ export async function loadOrCaptureReview(deps: ReviewDeps): Promise<ReviewSnaps
   - 手写坏 JSON 再 `read` → null；缺 `memos` 的 JSON → null。
   - 先放好快照 → `loadOrCaptureReview` 的 fetch spy 调用 0 次，返回同一快照。
   - 无快照 → fetch 一次、写入、返回；再调用 → 不再 fetch。
+  - 写入的 snapshot 保留 fetch 返回的 `contentHtml`（全文已补好）与 `fetchedAt`；快照里没有 `content_truncated` 这类未补齐标记。
   - fetch 抛错 → rejects 且没有创建 review.json。
   - 非法 date `../x` → write 拒绝。
 - [ ] **Step 2: FAIL** → `npx vitest run tests/snapshots.test.ts tests/review-service.test.ts`
@@ -458,7 +459,10 @@ export function ModulePanel<T>(props: { mod: Module<T>; onRetry: () => void; chi
   - 刷新按钮触发当前 view 的 `refresh:true`；保持之前数据可见时可用 aria-busy 标识。
   - 顶栏右侧显示「更新于 HH:mm」：取该 view 成功模块里最新的 `fetchedAt`（浏览器本地时间）；没有成功模块时显示「—」。
   - 空状态、用词与原型一致：「今天没有到期任务」「今天还没有完成的任务」「今天没有记 flomo」「今天还没读」「暂时无法获取 · 重试」。
-- 今天视图：从 `TodayData.tasks` 渲染 today（先 overdue），`completedCount`，`reading` 卡（大数、本周进度条/柱、今日、compare、topBooks[0]），`ReviewSection` 从 `review` 快照渲染。
+- 今天视图：从 `TodayData.tasks` 渲染 today（先 overdue），`completedCount`，`reading` 卡（大数、近 7 天柱、今日、`compare`、`topBooks[0]`），`ReviewSection` 从 `review` 快照渲染。
+- **列表上限**：`today` / `overdue` 列表默认先显示 5 条（一个 `capList(items, 5)` 纯函数），超出显示「还有 N 件 · 展开」；展开剩余后可收起，`completedCount` 仍显示总数。`ReviewView` 的 completedTasks 同样适用。
+- **阅读卡文案**：`reading.compare` 只能渲染成「微信读书 · 日均较上期 ±x%」，**不得**出现「较上周」这类总时长对比字眼；`compare === null` 就不显示。
+- **零值状态**：`reading.totalSeconds === 0` 时标题显示「本周还没开始读」，隐藏 0 值柱图与「读过 0 天」；不要只渲染一组 0。周报仍按自然周。
 - `ReviewSection`: 默认显示前 3 条，按钮「展开全部 N 条」；点开后渲染全部并改「收起」；`aria-expanded`；每天同快照会自然一致。`contentHtml` 用 `dangerouslySetInnerHTML`（服务端已 sanitize）。`原文` 链接用 `memo.url`（http/https 才给 href，否则不可点文字）。
 - 视觉严格跟 prototype 的：纸色 `--paper:#f4efe4`、`--surface:#fffdf7`、`--ink:#1e2721`、`--green:#2e5d49`、衬线大标题 `(clamp 52–86px)`、圆角 24px 卡片、标签胶囊、14–17px 正文；`prefers-reduced-motion` 关闭动画。
 - 响应式沿用原型断点（约 980 / 820 / 580px）。
@@ -469,6 +473,9 @@ export function ModulePanel<T>(props: { mod: Module<T>; onRetry: () => void; chi
   - `viewFromHash("")`→today；`"#weekly"`→weekly；`"#nope"`→today。
   - `createApiClient(fakeFetch).today({refresh:true})` 断言 URL `/api/today?refresh=1`，返回解析后 JSON；`weekly({weekStart:"2026-12-14"})` 的 query 正确；fake 500 时 rejects，message 含服务端 `error`。
   - `TodayView` 渲染（`renderToStaticMarkup` 或 RTL）包含任务标题、badge 和 `今天要做`；空 `today` 显示「今天没有到期任务」且不崩；`tasks.status:"error"` 时出现 `暂时无法获取` + 重试，不出现 `undefined/NaN`；0 分钟用 `0 分钟` 不是 NaN。
+  - **列表上限**：7 条 overdue 的 fixture 第一次只渲染 5 条 +「还有 2 件 · 展开」；点击后 7 条都可见。
+  - **compare 标签**：fixture `compare: 0.24` 的渲染包含「微信读书 · 日均较上期」且不包含「较上周」。
+  - **零值**：fixture `totalSeconds: 0` 的渲染包含「本周还没开始读」，不包含「读过 0 天」。
 - [ ] **Step 2: 跑测试 FAIL** → `npx vitest run tests/web-api.test.ts tests/view-routing.test.ts tests/today-view.test.tsx`
 - [ ] **Step 3: 实现 API client、App、TodayView 与组件；CSS 从 prototype 搬过来**
 - [ ] **Step 4: `npm test` PASS、`npm run typecheck` PASS、`npm run build` PASS；用浏览器手动走查今天视图和空 / 错状态**
@@ -485,12 +492,12 @@ export function ModulePanel<T>(props: { mod: Module<T>; onRetry: () => void; chi
 
 **Interfaces:**
 - 复用 `ModulePanel` / `ReviewSection` / `formatDuration`。
-- 渲染 `ReviewData`：`completedTasks`（标题、清单、HH:mm 完成时间；count）、`readingToday`（大号今日分钟；本周累计 + 已读天数），`notesToday`（09:40 样式时间、正文、tags；空→「今天没有记 flomo」），`review`（与今天同一份快照）。
+- 渲染 `ReviewData`：`completedTasks`（标题、清单、HH:mm 完成时间、**优先级**；count；默认前 5 条，超出「还有 N 件 · 展开」）、`readingToday`（大号今日分钟；本周累计 + 已读天数 + **本周读得最多的一本**），`notesToday`（09:40 样式时间、正文、tags；空→「今天没有记 flomo」），`review`（与今天同一份快照）。
 - 空状态文案：「今天还没有完成的任务」「今天没有记 flomo」。
 
 **Steps:**
 
-- [ ] **Step 1: 写失败测试**：用合成 ReviewData 渲染，断言 "今天完成" / "今天读了" / "今天记了" / 「早上翻到的那几段」文案；断言完成项时间 "14:30"；`notesToday: []` 显示空状态；`completedTasks.status:"error"` 时只那块显示错误，别的仍在。
+- [ ] **Step 1: 写失败测试**：用合成 ReviewData 渲染，断言 "今天完成" / "今天读了" / "今天记了" / 「早上翻到的那几段」文案；断言完成项时间 "14:30"、优先级例如「高」和「本周读得最多」；6 条 completed 时只显示 5 条 +「还有 1 件 · 展开」；`notesToday: []` 显示空状态；`completedTasks.status:"error"` 时只那块显示错误，别的仍在。
 - [ ] **Step 2: FAIL** → `npx vitest run tests/review-view.test.tsx`
 - [ ] **Step 3: 实现** + App 接线
 - [ ] **Step 4: PASS + typecheck + build + 手动走查 / 对比 `docs/prototype/screenshots/review-1440.png`**
@@ -508,16 +515,16 @@ export function ModulePanel<T>(props: { mod: Module<T>; onRetry: () => void; chi
 **Interfaces:**
 - `web/src/lib/date.ts`: `addDays(date: string, days: number): string` 与 `weekStartOf(date: string): string` 的纯前端版本（不依赖服务器时区，只做 YYYY-MM-DD 的 UTC 数学）。
 - `WeeklyView` props 包含 `weekStart?: string`、`onWeekChange: (weekStart:string)=>void`（或等价）；根据 `WeeklyData.isCurrent` 决定「下一周」禁用。
-- 展示：四个 stat cards（完成任务 / 阅读时长 / 阅读天数 / 随手记）；阅读每日柱图（7 天，0 值低线）；`topBooks` 最多三本（书名/作者/秒 → 分钟/进度条）；`byProject` 的分布条 + legend；每周 flomo 笔记；`isComplete=false` 时标题区显示「截至 MM-DD」且不显示本地周同比；`isComplete=true` 时显示与上一完整周的对比（任务用 previousCount，阅读用 previousTotalSeconds，`previousTotalSeconds===0` 时不能除零 → show "—"）。
+- 展示：四个 stat cards（完成任务 / 阅读时长 / 阅读天数 / 随手记）；阅读每日柱图（7 天，0 值低线）；**按天完成任务柱图**（用 `byDay`，7 天，0 值低线）；`topBooks` 最多三本（书名/作者/分钟；封面用书名首字 `Array.from(title.trim())[0]` + 色块占位，**不要 `<img>`、不要 cover URL、不要进度条**）；`byProject` 的分布条 + legend；每周 flomo 笔记；`isComplete=false` 时标题区显示「截至 MM-DD」且不显示本地周同比；`isComplete=true` 时显示与上一完整周的对比（任务用 previousCount，阅读用 previousTotalSeconds，`previousTotalSeconds===0` 时不能除零 → show "—"）。
 - `reading.compare` 不为 null 时按「微信读书 · 日均较上期 ±x%」单独标注（它是微信读书的日均口径），不能把它当作本地周同比。
 - 切换周：`prevWeek = addDays(currentWeekStart,-7)`；`nextWeek=addDays(currentWeekStart,7)`，只有当前不是 `isCurrent` 才能点下一周。切换时用 `refresh:false`；UI 保留 loading 状态。
-- 所有「较上周」不能显示负数/NaN；没有数据就隐藏对比。
+- 所有对比都不能显示 `NaN` / `Infinity`；没有数据或分母为 0 时显示 `—` 或隐藏；当前周的本地周同比一律不显示。
 
 **Steps:**
 
 - [ ] **Step 1: 写失败测试**
   - `addDays("2026-12-31",1)==="2027-01-01"`；`weekStartOf("2026-12-20")==="2026-12-14"`（用 UTC 数学，不受机器时区影响）。
-  - WeeklyView fixture：出现「这一周，读了多久」「读得最多的三本」、`198 分钟` 的汇总、书名；`isComplete:false` 不出现 `较上周` 的本周对比数字（或显示「截至」）；点击「上一周」以 `2026-12-07` 调 `onWeekChange`；`isCurrent:true` 时「下一周」禁用；`previousTotalSeconds:0` 时不出现 `Infinity/NaN`。
+  - WeeklyView fixture：出现「这一周，读了多久」「读得最多的三本」、`198 分钟` 的汇总、书名；**按天任务柱图**渲染 7 列（`byDay`）；`isComplete:false` 时出现「截至」且不出现本地总时长 `较上一完整周` 数字，`compare:0.24` 的文案必须含「微信读书 · 日均较上期」而不是「较上周」；点击「上一周」以 `2026-12-07` 调 `onWeekChange`；`isCurrent:true` 时「下一周」禁用；`previousTotalSeconds:0` 时不出现 `Infinity/NaN`。
 - [ ] **Step 2: FAIL** → `npx vitest run tests/weekly-view.test.tsx tests/web-date.test.ts`
 - [ ] **Step 3: 实现 WeeklyView + App 接线**
 - [ ] **Step 4: PASS + typecheck + build + 手动走查对比 `docs/prototype/screenshots/weekly-1440.png`**
