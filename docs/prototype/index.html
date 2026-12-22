@@ -221,6 +221,11 @@
   .task-footnote { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
   .text-btn { border: 0; background: none; padding: 0; cursor: pointer; color: var(--green); font-size: 12px; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(46, 93, 73, .3); text-underline-offset: 4px; }
   .text-btn:hover { text-decoration-color: currentColor; }
+  .list-more { border: 0; background: transparent; cursor: pointer; margin: 8px 0 0 32px; padding: 0; color: var(--green); font-size: 12px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(46, 93, 73, .3); }
+  .list-more:hover { text-decoration-color: currentColor; }
+  .wecompare { color: var(--muted); font-size: 11px; }
+  .wecompare .trend { margin-left: 4px; }
+  .chart-col.is-today .chart-bar.is-zero { background: var(--line); }
 
   /* reading (morning) */
   .reading-card { overflow: hidden; position: relative; }
@@ -290,8 +295,8 @@
   .review-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
 
   /* review view */
-  .review-layout { display: grid; grid-template-columns: minmax(0, 1.22fr) minmax(300px, .78fr); grid-template-areas: "done read" "notes notes"; gap: 24px; align-items: stretch; }
-  .done-card { padding-bottom: 18px; grid-area: done; display: flex; flex-direction: column; }
+  .review-layout { display: grid; grid-template-columns: minmax(0, 1.22fr) minmax(300px, .78fr); gap: 24px; align-items: start; }
+  .done-card { padding-bottom: 18px; display: flex; flex-direction: column; }
   .done-card .task-footnote { margin-top: auto; }
   .done-list { list-style: none; padding: 0; margin: 20px 0 0; }
   .done-item { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
@@ -301,20 +306,22 @@
   .done-title { display: block; font-size: 16px; font-weight: 550; line-height: 1.45; }
   .done-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 3px; color: var(--muted); font-size: 11px; }
   .done-time { color: var(--muted); font-family: var(--mono); font-size: 11px; white-space: nowrap; }
-  .review-side { display: contents; }
-  .today-read-card { grid-area: read; background: var(--green); border-color: transparent; color: #f8f3e8; padding-bottom: 24px; }
+  .review-side { display: flex; flex-direction: column; gap: 24px; }
+  .today-read-card { background: var(--green); border-color: transparent; color: #f8f3e8; padding-bottom: 24px; }
   .today-read-card .kicker { color: rgba(248, 243, 232, .55); }
   .today-read-card h2 { color: #f8f3e8; font-size: 26px; }
   .today-read-number { margin: 22px 0 0; font-family: var(--serif); font-size: 64px; line-height: 1; letter-spacing: -.03em; }
   .today-read-number small { font-family: var(--sans); font-size: 13px; letter-spacing: 0; margin-left: 6px; color: rgba(248, 243, 232, .68); }
   .today-read-meta { margin: 14px 0 0; color: rgba(248, 243, 232, .68); font-size: 12px; line-height: 1.7; }
+  .today-read-topbook { margin: 6px 0 0; color: rgba(248, 243, 232, .68); font-size: 12px; }
+  .today-read-topbook b { color: #f8f3e8; font-weight: 600; }
   .read-share { height: 3px; border-radius: 99px; margin-top: 18px; background: rgba(248, 243, 232, .2); overflow: hidden; }
   .read-share span { display: block; height: 100%; width: 23%; border-radius: inherit; background: rgba(248, 243, 232, .85); }
   .read-share-caption { margin: 8px 0 0; color: rgba(248, 243, 232, .52); font-size: 10px; }
-  .notes-card { padding-bottom: 20px; grid-area: notes; }
-  .note-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 30px; margin-top: 12px; }
-  .note-item { padding: 12px 0 4px; border-bottom: 0; min-width: 0; }
-  .note-item + .note-item { border-left: 1px solid var(--line); padding-left: 30px; }
+  .notes-card { padding-bottom: 20px; }
+  .note-list { display: flex; flex-direction: column; }
+  .note-item { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .note-item:last-child { border-bottom: 0; padding-bottom: 2px; }
   .note-topline { display: flex; justify-content: space-between; gap: 8px; color: var(--faint); font-family: var(--mono); font-size: 10px; margin-bottom: 5px; }
   .note-body { margin: 0; font-size: 14px; line-height: 1.75; }
   .note-body mark { background: linear-gradient(transparent 25%, #f0dda3 25%, #f0dda3 88%, transparent 88%); }
@@ -354,10 +361,20 @@
   }
   .book-title { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.35; }
   .book-author { margin: 2px 0 6px; color: var(--muted); font-size: 11px; }
-  .book-progress { height: 3px; border-radius: 99px; background: var(--line); overflow: hidden; }
-  .book-progress span { display: block; height: 100%; border-radius: inherit; background: var(--green-2); }
   .book-time { color: var(--muted); font-family: var(--mono); font-size: 10px; white-space: nowrap; }
   .book-time small { font-family: var(--sans); font-size: 10px; margin-left: 2px; }
+
+  .task-rhythm { margin-top: 18px; }
+  .task-rhythm-label { margin: 0 0 7px; color: var(--muted); font-size: 11px; }
+  .task-bars { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: end; gap: 6px; }
+  .tb-col { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
+  .tb-val { height: 13px; line-height: 13px; font-family: var(--mono); font-size: 10px; color: var(--faint); }
+  .tb-track { width: 100%; height: 46px; display: flex; align-items: flex-end; justify-content: center; }
+  .tb-bar { display: block; width: min(22px, 66%); border-radius: 5px 5px 2px 2px; background: #c0a15e; height: var(--h); }
+  .tb-col.is-peak .tb-bar { background: #a78038; }
+  .tb-col.is-zero .tb-bar { height: 3px; background: var(--line); border-radius: 99px; }
+  .tb-day { color: var(--faint); font-size: 10px; }
+  .task-rhythm-caption { margin: 7px 0 0; color: var(--faint); font-size: 10px; }
 
   .project-split { display: flex; height: 14px; gap: 3px; margin: 22px 0 18px; border-radius: 99px; overflow: hidden; }
   .project-split span { display: block; height: 100%; min-width: 3px; }
@@ -400,7 +417,7 @@
   /* responsive */
   @media (max-width: 980px) {
     .today-layout, .weekly-grid { grid-template-columns: 1fr; }
-    .review-layout { grid-template-columns: 1fr; grid-template-areas: "done" "read" "notes"; }
+    .review-layout { grid-template-columns: 1fr; }
     .weekly-grid .books-card { order: 2; }
     .weekly-grid .projects-card { order: 3; }
     .weekly-grid .weekly-notes { order: 4; }
@@ -427,8 +444,6 @@
     .week-nav { justify-content: flex-start; }
     .card { padding: 20px; border-radius: 20px; }
     .review-grid { grid-template-columns: 1fr; }
-    .note-list { grid-template-columns: 1fr; }
-    .note-item + .note-item { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); }
     .task-item { grid-template-columns: 20px minmax(0, 1fr); }
     .task-time { grid-column: 2; justify-self: start; margin-top: -4px; }
     .done-item { grid-template-columns: 22px minmax(0, 1fr); }
@@ -468,7 +483,7 @@
   </nav>
 
   <div class="topmeta">
-    <span class="last-updated" id="lastUpdated">更新于 09:12</span>
+    <span class="last-updated" id="lastUpdated">更新于 08:05</span>
     <button class="refresh-btn" id="refreshBtn" type="button" aria-label="刷新看板">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11a8.1 8.1 0 1 1-2.35-5.7M20 4v7h-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span>刷新</span>
@@ -480,12 +495,12 @@
   <!-- ============================================================ -->
   <!-- TODAY                                                        -->
   <!-- ============================================================ -->
-  <section class="view" id="view-today" role="tabpanel" aria-labelledby="tab-today" data-view="today">
+  <section class="view" id="view-today" role="tabpanel" aria-labelledby="tab-today" data-view="today" data-updated="08:05">
     <header class="hero">
       <div>
         <p class="eyebrow">周日 · 12月20日</p>
         <h1>早上好。</h1>
-        <p class="hero-lede">今天到期 <strong>3</strong> 件，还有 <strong>1</strong> 件逾期；已经完成 <strong>2</strong> 件，读了 <strong>46</strong> 分钟。</p>
+        <p class="hero-lede">今天到期 <strong>3</strong> 件，还有 <strong>6</strong> 件逾期。今天才刚开始，慢慢来。</p>
       </div>
       <svg class="hero-art" viewBox="0 0 196 162" fill="none" aria-hidden="true">
         <circle cx="124" cy="74" r="37" fill="#f0dcb3"/>
@@ -507,15 +522,39 @@
             <h2 id="task-heading">今天要做</h2>
           </div>
           <div class="badge-row" aria-label="任务统计">
-            <span class="badge badge-rust">1 逾期</span>
+            <span class="badge badge-rust">6 逾期</span>
             <span class="badge badge-plain">3 到期</span>
-            <span class="badge badge-green">2 已完成</span>
+            <span class="badge badge-green">0 已完成</span>
           </div>
         </div>
 
-        <div class="task-group">
+        <div class="task-group" data-list-scope>
           <p class="group-head overdue"><span class="group-dot"></span>已逾期</p>
           <ul class="task-list">
+            <li class="task-item is-overdue">
+              <span class="task-check" aria-hidden="true"></span>
+              <span class="task-body">
+                <span class="task-title">预约牙科复诊</span>
+                <span class="task-meta"><span class="project is-life">生活</span><span class="priority priority-low">低</span></span>
+              </span>
+              <span class="task-time">12月15日</span>
+            </li>
+            <li class="task-item is-overdue">
+              <span class="task-check" aria-hidden="true"></span>
+              <span class="task-body">
+                <span class="task-title">续费域名</span>
+                <span class="task-meta"><span class="project is-work">工作</span><span class="priority priority-mid">中</span></span>
+              </span>
+              <span class="task-time">12月16日</span>
+            </li>
+            <li class="task-item is-overdue">
+              <span class="task-check" aria-hidden="true"></span>
+              <span class="task-body">
+                <span class="task-title">给相机充电</span>
+                <span class="task-meta"><span class="project is-life">生活</span><span class="priority priority-low">低</span></span>
+              </span>
+              <span class="task-time">12月17日</span>
+            </li>
             <li class="task-item is-overdue">
               <span class="task-check" aria-hidden="true"></span>
               <span class="task-body">
@@ -524,7 +563,24 @@
               </span>
               <span class="task-time">12月18日</span>
             </li>
+            <li class="task-item is-overdue">
+              <span class="task-check" aria-hidden="true"></span>
+              <span class="task-body">
+                <span class="task-title">整理书桌抽屉</span>
+                <span class="task-meta"><span class="project is-life">生活</span><span class="priority priority-low">低</span></span>
+              </span>
+              <span class="task-time">12月19日</span>
+            </li>
+            <li class="task-item is-overdue is-extra" hidden>
+              <span class="task-check" aria-hidden="true"></span>
+              <span class="task-body">
+                <span class="task-title">更新简历</span>
+                <span class="task-meta"><span class="project is-study">学习</span><span class="priority priority-mid">中</span></span>
+              </span>
+              <span class="task-time">12月19日</span>
+            </li>
           </ul>
+          <button class="list-more" type="button" data-expand-list aria-expanded="false" data-more-label="还有 1 件 · 展开">还有 1 件 · 展开</button>
         </div>
 
         <div class="task-group">
@@ -558,7 +614,7 @@
         </div>
 
         <div class="task-footnote">
-          <span>今天已完成 2 件 · 还有 4 件未完成</span>
+          <span>今天已完成 0 件 · 还有 9 件未完成</span>
           <button class="text-btn" type="button" data-goto="review">去回顾看看 →</button>
         </div>
       </section>
@@ -572,24 +628,24 @@
           <span class="badge badge-green">本周</span>
         </div>
 
-        <p class="reading-total" aria-label="本周读了 3 小时 18 分钟">
-          <span class="num">3</span><span class="unit">小时</span>
-          <span class="num">18</span><span class="unit">分钟</span>
+        <p class="reading-total" aria-label="本周读了 2 小时 32 分钟">
+          <span class="num">2</span><span class="unit">小时</span>
+          <span class="num">32</span><span class="unit">分钟</span>
         </p>
-        <p class="reading-sub">读过 <strong>6 天</strong><span class="dotsep">·</span>今天 <strong>46 分钟</strong></p>
+        <p class="reading-sub">读过 <strong>5 天</strong><span class="dotsep">·</span>今天 <strong>还没读</strong></p>
 
-        <div class="week-chart" role="img" aria-label="本周每天阅读分钟数：周一 12，周二 0，周三 28，周四 22，周五 40，周六 50，周日 46">
+        <div class="week-chart" role="img" aria-label="本周每天阅读分钟数：周一 12，周二 0，周三 28，周四 22，周五 40，周六 50，周日 0">
           <div class="chart-col" title="周一 · 12 分钟"><span class="chart-bar" style="height: 24%"></span><span class="chart-day">一</span></div>
           <div class="chart-col" title="周二 · 没有阅读"><span class="chart-bar is-zero"></span><span class="chart-day">二</span></div>
           <div class="chart-col" title="周三 · 28 分钟"><span class="chart-bar" style="height: 56%"></span><span class="chart-day">三</span></div>
           <div class="chart-col" title="周四 · 22 分钟"><span class="chart-bar" style="height: 44%"></span><span class="chart-day">四</span></div>
           <div class="chart-col" title="周五 · 40 分钟"><span class="chart-bar" style="height: 80%"></span><span class="chart-day">五</span></div>
           <div class="chart-col" title="周六 · 50 分钟"><span class="chart-bar is-peak" style="height: 100%"></span><span class="chart-day">六</span></div>
-          <div class="chart-col is-today" title="周日 · 46 分钟"><span class="chart-bar" style="height: 92%"></span><span class="chart-day">日</span></div>
+          <div class="chart-col is-today" title="周日 · 今天还没读"><span class="chart-bar is-zero"></span><span class="chart-day">日</span></div>
         </div>
 
         <div class="chart-foot">
-          <span><span class="trend up">↑ 24%</span><span class="trend-note">较上周</span></span>
+          <span class="wecompare">微信读书 · 日均较上期 <span class="trend up">↑ 24%</span></span>
           <span class="top-book">读得最多 <b>《人类简史》</b></span>
         </div>
       </aside>
@@ -601,7 +657,7 @@
           <p class="kicker">flomo</p>
           <h2 id="review-heading">每日回顾</h2>
         </div>
-        <p class="section-meta">今天挑出的旧笔记<br><b>共 15 条</b> · 09:12 存下快照</p>
+        <p class="section-meta">今天挑出的旧笔记<br><b>共 15 条</b> · 08:02 存下快照</p>
       </div>
       <div class="review-grid" data-review-grid></div>
       <button class="review-toggle" type="button" aria-expanded="false">
@@ -614,12 +670,12 @@
   <!-- ============================================================ -->
   <!-- REVIEW                                                       -->
   <!-- ============================================================ -->
-  <section class="view" id="view-review" role="tabpanel" aria-labelledby="tab-review" data-view="review" hidden>
+  <section class="view" id="view-review" role="tabpanel" aria-labelledby="tab-review" data-view="review" data-updated="21:40" hidden>
     <header class="hero">
       <div>
         <p class="eyebrow">周日 · 12月20日 · 夜</p>
         <h1>晚上好。</h1>
-        <p class="hero-lede">今天完成了 <strong>2</strong> 件事，读了 <strong>46</strong> 分钟，记下 <strong>2</strong> 条想法。</p>
+        <p class="hero-lede">今天完成了 <strong>6</strong> 件事，读了 <strong>46</strong> 分钟，记下 <strong>2</strong> 条想法。</p>
       </div>
       <svg class="hero-art" viewBox="0 0 196 162" fill="none" aria-hidden="true">
         <path d="M115 28a43 43 0 1 0 34 68 37 37 0 0 1-34-68Z" fill="#e9ddb6"/>
@@ -633,32 +689,65 @@
     </header>
 
     <div class="review-layout">
-      <section class="card done-card" aria-labelledby="done-heading">
+      <section class="card done-card" aria-labelledby="done-heading" data-list-scope>
         <div class="card-head">
           <div>
             <p class="kicker">滴答清单</p>
             <h2 id="done-heading">今天完成</h2>
           </div>
-          <span class="badge badge-green">2 件</span>
+          <span class="badge badge-green">6 件</span>
         </div>
         <ul class="done-list">
           <li class="done-item">
             <span class="done-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.2 4L19 6.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             <span>
+              <span class="done-title">晨间散步 20 分钟</span>
+              <span class="done-meta"><span class="project is-life">生活</span><span class="priority priority-low">低</span></span>
+            </span>
+            <span class="done-time">08:10</span>
+          </li>
+          <li class="done-item">
+            <span class="done-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.2 4L19 6.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span>
+              <span class="done-title">预约年度体检</span>
+              <span class="done-meta"><span class="project is-life">生活</span><span class="priority priority-low">低</span></span>
+            </span>
+            <span class="done-time">10:15</span>
+          </li>
+          <li class="done-item">
+            <span class="done-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.2 4L19 6.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span>
               <span class="done-title">整理会议纪要</span>
-              <span class="done-meta"><span class="project is-work">工作</span></span>
+              <span class="done-meta"><span class="project is-work">工作</span><span class="priority priority-mid">中</span></span>
             </span>
             <span class="done-time">14:30</span>
           </li>
           <li class="done-item">
             <span class="done-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.2 4L19 6.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             <span>
-              <span class="done-title">晨间散步 20 分钟</span>
-              <span class="done-meta"><span class="project is-life">生活</span></span>
+              <span class="done-title">完成项目复盘</span>
+              <span class="done-meta"><span class="project is-work">工作</span><span class="priority priority-high">高</span></span>
             </span>
-            <span class="done-time">08:10</span>
+            <span class="done-time">17:20</span>
+          </li>
+          <li class="done-item">
+            <span class="done-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.2 4L19 6.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span>
+              <span class="done-title">清理下载文件夹</span>
+              <span class="done-meta"><span class="project is-work">工作</span><span class="priority priority-low">低</span></span>
+            </span>
+            <span class="done-time">19:30</span>
+          </li>
+          <li class="done-item is-extra" hidden>
+            <span class="done-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.2 4L19 6.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span>
+              <span class="done-title">读《人类简史》第三章</span>
+              <span class="done-meta"><span class="project is-study">学习</span><span class="priority priority-mid">中</span></span>
+            </span>
+            <span class="done-time">21:05</span>
           </li>
         </ul>
+        <button class="list-more" type="button" data-expand-list aria-expanded="false" data-more-label="还有 1 件 · 展开">还有 1 件 · 展开</button>
         <div class="task-footnote">
           <span>按完成时间排序 · 滴答清单</span>
           <button class="text-btn" type="button" data-goto="weekly">看看这一周 →</button>
@@ -671,6 +760,7 @@
           <h2 id="today-read-heading">今天读了</h2>
           <p class="today-read-number">46<small>分钟</small></p>
           <p class="today-read-meta">本周 3 小时 18 分钟 · 已读 6 天</p>
+          <p class="today-read-topbook">本周读得最多 <b>《人类简史》</b></p>
           <div class="read-share" aria-hidden="true"><span></span></div>
           <p class="read-share-caption">今天占本周阅读时长的 23%</p>
         </section>
@@ -703,7 +793,7 @@
           <p class="kicker">flomo · 今日回顾</p>
           <h2 id="evening-review-heading">早上翻到的那几段，再看一眼</h2>
         </div>
-        <p class="section-meta">和今天早上是同一份快照<br><b>共 15 条</b> · 09:12 存下</p>
+        <p class="section-meta">和今天早上是同一份快照<br><b>共 15 条</b> · 08:02 存下</p>
       </div>
       <div class="review-grid" data-review-grid></div>
       <button class="review-toggle" type="button" aria-expanded="false">
@@ -716,177 +806,13 @@
   <!-- ============================================================ -->
   <!-- WEEKLY                                                       -->
   <!-- ============================================================ -->
-  <section class="view" id="view-weekly" role="tabpanel" aria-labelledby="tab-weekly" data-view="weekly" hidden>
-    <header class="hero">
-      <div>
-        <p class="eyebrow">本周周报 · 完整周</p>
-        <h1>这一周。</h1>
-        <p class="hero-lede">完成了 <strong>8</strong> 件事，读了 <strong>3 小时 18 分钟</strong>；比上周多读了 <strong>24%</strong>。</p>
-      </div>
-      <div class="week-side">
-        <p class="week-range">12.14 <span>—</span> 12.20</p>
-        <div class="week-nav" aria-label="切换周">
-          <button class="week-btn" type="button" data-week-prev>← 上一周</button>
-          <button class="week-btn" type="button" disabled>下一周 →</button>
-        </div>
-        <p class="week-state">12 月 14 日 — 12 月 20 日 · 共 7 天</p>
-      </div>
-    </header>
-
-    <div class="week-stats" aria-label="本周数字摘要">
-      <div class="week-stat">
-        <span class="stat-label">完成任务</span>
-        <span class="stat-value">8 <small>件</small></span>
-        <span class="stat-foot"><b>较上周 +2</b> · 单日最多 2 件</span>
-      </div>
-      <div class="week-stat">
-        <span class="stat-label">阅读时长</span>
-        <span class="stat-value">3 小时 18 分钟</span>
-        <span class="stat-foot"><b>↑ 24%</b> · 较上周的日均</span>
-      </div>
-      <div class="week-stat">
-        <span class="stat-label">阅读天数</span>
-        <span class="stat-value">6 <small>/ 7 天</small></span>
-        <span class="stat-foot">最长的一天 <b>50 分钟</b></span>
-      </div>
-      <div class="week-stat">
-        <span class="stat-label">随手记</span>
-        <span class="stat-value">4 <small>条</small></span>
-        <span class="stat-foot">分布在 <b>3 天</b>里</span>
-      </div>
-    </div>
-
-    <div class="weekly-grid">
-      <section class="card chart-card" aria-labelledby="week-chart-heading">
-        <div class="card-head">
-          <div>
-            <p class="kicker">阅读 · 每天的节奏</p>
-            <h2 id="week-chart-heading">这一周，读了多久</h2>
-          </div>
-          <p class="section-meta">总计 <b>198 分钟</b><br>日均 <b>28 分钟</b></p>
-        </div>
-        <div class="week-bars" role="img" aria-label="本周每日阅读分钟数：周一 12，周二 0，周三 28，周四 22，周五 40，周六 50，周日 46">
-          <div class="wb-col"><span class="wb-val">12</span><div class="wb-track"><span class="wb-bar" style="--h:24%"></span></div><span class="wb-day">周一</span></div>
-          <div class="wb-col is-zero"><span class="wb-val">0</span><div class="wb-track"><span class="wb-bar"></span></div><span class="wb-day">周二</span></div>
-          <div class="wb-col"><span class="wb-val">28</span><div class="wb-track"><span class="wb-bar" style="--h:56%"></span></div><span class="wb-day">周三</span></div>
-          <div class="wb-col"><span class="wb-val">22</span><div class="wb-track"><span class="wb-bar" style="--h:44%"></span></div><span class="wb-day">周四</span></div>
-          <div class="wb-col"><span class="wb-val">40</span><div class="wb-track"><span class="wb-bar" style="--h:80%"></span></div><span class="wb-day">周五</span></div>
-          <div class="wb-col is-peak"><span class="wb-val">50</span><div class="wb-track"><span class="wb-bar" style="--h:100%"></span></div><span class="wb-day">周六</span></div>
-          <div class="wb-col is-today"><span class="wb-val">46</span><div class="wb-track"><span class="wb-bar" style="--h:92%"></span></div><span class="wb-day">周日</span></div>
-        </div>
-        <div class="chart-footline">
-          <span>读得最久的是 <b>周六 · 50 分钟</b>，周日也读了 46 分钟。</span>
-          <span>较上周的总时长 <b>↑ 24%</b></span>
-        </div>
-      </section>
-
-      <section class="card books-card" aria-labelledby="books-heading">
-        <div class="card-head">
-          <div>
-            <p class="kicker">微信读书</p>
-            <h2 id="books-heading">读得最多的三本</h2>
-          </div>
-        </div>
-        <ol class="book-list">
-          <li class="book-item">
-            <span class="book-index">01</span>
-            <span class="book-cover" style="--cover-bg:#dce7d6;--cover-ink:#325846" aria-hidden="true">人</span>
-            <div>
-              <p class="book-title">人类简史</p>
-              <p class="book-author">尤瓦尔·赫拉利</p>
-              <div class="book-progress"><span style="width:100%"></span></div>
-            </div>
-            <span class="book-time">92<small>分</small></span>
-          </li>
-          <li class="book-item">
-            <span class="book-index">02</span>
-            <span class="book-cover" style="--cover-bg:#efe4cd;--cover-ink:#775c2d" aria-hidden="true">瓦</span>
-            <div>
-              <p class="book-title">瓦尔登湖</p>
-              <p class="book-author">亨利·戴维·梭罗</p>
-              <div class="book-progress"><span style="width:59%"></span></div>
-            </div>
-            <span class="book-time">54<small>分</small></span>
-          </li>
-          <li class="book-item">
-            <span class="book-index">03</span>
-            <span class="book-cover" style="--cover-bg:#e6dfed;--cover-ink:#5d4a72" aria-hidden="true">小</span>
-            <div>
-              <p class="book-title">小王子</p>
-              <p class="book-author">安托万·德·圣-埃克苏佩里</p>
-              <div class="book-progress"><span style="width:45%"></span></div>
-            </div>
-            <span class="book-time">41<small>分</small></span>
-          </li>
-        </ol>
-      </section>
-
-      <section class="card projects-card" aria-labelledby="projects-heading">
-        <div class="card-head">
-          <div>
-            <p class="kicker">滴答清单</p>
-            <h2 id="projects-heading">完成的 8 件事</h2>
-          </div>
-          <span class="badge badge-plain">较上周 +2</span>
-        </div>
-        <div class="project-split" role="img" aria-label="按清单分布：工作 4 件，学习 2 件，生活 2 件">
-          <span class="seg-work" style="width:50%"></span>
-          <span class="seg-study" style="width:25%"></span>
-          <span class="seg-life" style="width:25%"></span>
-        </div>
-        <ul class="project-legend">
-          <li class="legend-row"><span class="legend-dot" style="background:#6688aa"></span><span class="legend-name">工作</span><span class="legend-count">4 <small>50%</small></span></li>
-          <li class="legend-row"><span class="legend-dot" style="background:#6f9c80"></span><span class="legend-name">学习</span><span class="legend-count">2 <small>25%</small></span></li>
-          <li class="legend-row"><span class="legend-dot" style="background:#c6a251"></span><span class="legend-name">生活</span><span class="legend-count">2 <small>25%</small></span></li>
-        </ul>
-        <details class="completed-details">
-          <summary>看看完成的 8 件事</summary>
-          <ul class="completed-list">
-            <li>更新周计划</li>
-            <li>读《人类简史》两章</li>
-            <li>去超市采购</li>
-            <li>完成项目复盘</li>
-            <li>清理书架</li>
-            <li>给家里打电话</li>
-            <li>整理会议纪要</li>
-            <li>晨间散步 20 分钟</li>
-          </ul>
-        </details>
-      </section>
-
-      <section class="card weekly-notes" aria-labelledby="week-notes-heading">
-        <div class="card-head">
-          <div>
-            <p class="kicker">flomo</p>
-            <h2 id="week-notes-heading">这一周，记下的</h2>
-          </div>
-          <span class="badge badge-plain">4 条</span>
-        </div>
-        <ul class="week-note-list">
-          <li class="week-note-item">
-            <span class="week-note-day">周二</span>
-            <div><p class="week-note-text">“先做完，再做漂亮。”——贴在电脑边上的小纸条。</p><span class="week-note-meta">#工作</span></div>
-          </li>
-          <li class="week-note-item">
-            <span class="week-note-day">周四</span>
-            <div><p class="week-note-text">晚饭后散步二十分钟，风很凉，路灯很亮。</p><span class="week-note-meta">#生活</span></div>
-          </li>
-          <li class="week-note-item">
-            <span class="week-note-day">周日</span>
-            <div><p class="week-note-text">把桌面收拾干净，泡了杯茶。环境一清爽，脑子也跟着安静下来。</p><span class="week-note-meta">#生活 #日常</span></div>
-          </li>
-          <li class="week-note-item">
-            <span class="week-note-day">周日</span>
-            <div><p class="week-note-text">不必把每一个想法都变成待办。有些念头，只是路过。</p><span class="week-note-meta">#思考 #阅读</span></div>
-          </li>
-        </ul>
-      </section>
-    </div>
+  <section class="view" id="view-weekly" role="tabpanel" aria-labelledby="tab-weekly" data-view="weekly" data-updated="21:40" hidden>
+    <div id="weeklyBody"></div>
   </section>
 </main>
 
 <footer class="site-footer">
-  <span><b>静态原型 v1</b> · 演示日期 2026-12-20（周日） · 所有数字和文字均为虚构演示数据</span>
+  <span><b>静态原型 v1 · 12-22 修订</b> · 演示日期 2026-12-20（周日） · 今天为 08:05 快照，回顾 / 周报为 21:40 快照 · 全部为虚构演示数据</span>
   <span>本地运行 · 只读 · 不含任何真实账号或个人信息</span>
 </footer>
 
@@ -929,7 +855,13 @@
       tab.setAttribute('aria-selected', String(active));
       tab.tabIndex = active ? 0 : -1;
     });
-    views.forEach(function (view) { view.hidden = view.dataset.view !== id; });
+    views.forEach(function (view) {
+      view.hidden = view.dataset.view !== id;
+      if (view.dataset.view === id && view.dataset.updated) {
+        var lu = document.getElementById('lastUpdated');
+        if (lu) lu.textContent = '更新于 ' + view.dataset.updated;
+      }
+    });
     if (updateHash !== false) history.replaceState(null, '', '#' + id);
     document.title = (id === 'today' ? '今天' : id === 'review' ? '回顾' : '周报') + ' · 个人看板（静态原型）';
     window.scrollTo(0, 0);
@@ -1016,8 +948,254 @@
     }, 700);
   });
 
-  document.querySelectorAll('[data-week-prev], [data-week-next]').forEach(function (btn) {
-    btn.addEventListener('click', function () { showToast('静态原型只包含这一周的演示数据。'); });
+  /* ----------------------------------------------------------------
+     周报：两周演示数据 —— 本周「截至」尚未结束；上一周才是完整周
+     ---------------------------------------------------------------- */
+  var WEEK_DAYS_FULL = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
+  var WEEK_DAYS_SHORT = ['一', '二', '三', '四', '五', '六', '日'];
+
+  var weeklyWeeks = {
+    current: {
+      eyebrow: '本周周报 · 截至 12-20',
+      heading: '这一周。',
+      ledeHtml: '完成了 <strong>8</strong> 件事，读了 <strong>3 小时 18 分钟</strong>。',
+      rangeHtml: '12.14 <span>—</span> 12.20',
+      stateLine: '12 月 14 日 — 12 月 20 日 · 周日 · 本周尚未结束',
+      isComplete: false,
+      isCurrent: true,
+      previousCount: null,
+      taskCount: 8,
+      taskByDay: [1, 0, 0, 1, 0, 0, 6],
+      taskByProject: [
+        { name: '工作', count: 4, color: '#6688aa' },
+        { name: '学习', count: 2, color: '#6f9c80' },
+        { name: '生活', count: 2, color: '#c6a251' }
+      ],
+      taskLog: ['更新周计划', '完成季度资料归档', '晨间散步 20 分钟', '预约年度体检', '整理会议纪要', '完成项目复盘', '清理下载文件夹', '读《人类简史》第三章'],
+      reading: {
+        totalSeconds: 11880, readDays: 6, dayAverageSeconds: 1680,
+        dailyMinutes: [12, 0, 28, 22, 40, 50, 46],
+        compare: 0.24, prevTotalSeconds: null,
+        topBooks: [
+          { title: '人类简史', author: '尤瓦尔·赫拉利', minutes: 92, bg: '#dce7d6', ink: '#325846' },
+          { title: '瓦尔登湖', author: '亨利·戴维·梭罗', minutes: 54, bg: '#efe4cd', ink: '#775c2d' },
+          { title: '小王子', author: '安托万·德·圣-埃克苏佩里', minutes: 41, bg: '#e6dfed', ink: '#5d4a72' }
+        ]
+      },
+      notes: {
+        count: 4, days: 3,
+        items: [
+          { day: '周二', text: '“先做完，再做漂亮。”——贴在电脑边上的小纸条。', meta: '#工作' },
+          { day: '周四', text: '晚饭后散步二十分钟，风很凉，路灯很亮。', meta: '#生活' },
+          { day: '周日', text: '把桌面收拾干净，泡了杯茶。环境一清爽，脑子也跟着安静下来。', meta: '#生活 #日常' },
+          { day: '周日', text: '不必把每一个想法都变成待办。有些念头，只是路过。', meta: '#思考 #阅读' }
+        ]
+      }
+    },
+    prev: {
+      eyebrow: '上周周报 · 完整周',
+      heading: '上一周。',
+      ledeHtml: '完成了 <strong>6</strong> 件事，读了 <strong>2 小时 35 分钟</strong>。',
+      rangeHtml: '12.07 <span>—</span> 12.13',
+      stateLine: '12 月 7 日 — 12 月 13 日 · 完整周 · 已结束',
+      isComplete: true,
+      isCurrent: false,
+      previousCount: 5,
+      taskCount: 6,
+      taskByDay: [1, 1, 0, 2, 0, 1, 1],
+      taskByProject: [
+        { name: '工作', count: 3, color: '#6688aa' },
+        { name: '学习', count: 2, color: '#6f9c80' },
+        { name: '生活', count: 1, color: '#c6a251' }
+      ],
+      taskLog: ['整理项目文档', '读完《小王子》', '完成账单整理', '跑步 3 公里', '准备分享提纲', '工作周报'],
+      reading: {
+        totalSeconds: 9300, readDays: 5, dayAverageSeconds: 1320,
+        dailyMinutes: [15, 0, 22, 18, 30, 40, 30],
+        compare: null, prevTotalSeconds: 8700,
+        topBooks: [
+          { title: '瓦尔登湖', author: '亨利·戴维·梭罗', minutes: 58, bg: '#efe4cd', ink: '#775c2d' },
+          { title: '小王子', author: '安托万·德·圣-埃克苏佩里', minutes: 45, bg: '#e6dfed', ink: '#5d4a72' },
+          { title: '人类简史', author: '尤瓦尔·赫拉利', minutes: 30, bg: '#dce7d6', ink: '#325846' }
+        ]
+      },
+      notes: {
+        count: 2, days: 2,
+        items: [
+          { day: '周三', text: '“先把今天过好，明天的事明天再说。”', meta: '#生活' },
+          { day: '周六', text: '夜里散步，听见远处的火车声。', meta: '#日常' }
+        ]
+      }
+    }
+  };
+
+  var weeklyKey = 'current';
+  var weeklyBody = document.getElementById('weeklyBody');
+
+  function signedPct(ratio) {
+    if (ratio === null || ratio === undefined || !isFinite(ratio)) return '—';
+    if (ratio === 0) return '持平';
+    return (ratio > 0 ? '↑ ' : '↓ ') + Math.round(Math.abs(ratio) * 100) + '%';
+  }
+
+  function renderWeekly() {
+    var w = weeklyWeeks[weeklyKey];
+    var rd = w.reading;
+    var maxReading = Math.max.apply(null, rd.dailyMinutes.concat([1]));
+    var maxTask = Math.max.apply(null, w.taskByDay.concat([1]));
+    var longestIndex = rd.dailyMinutes.indexOf(maxReading);
+    var avgMinutes = Math.round(rd.dayAverageSeconds / 60);
+    var taskTotal = w.taskByDay.reduce(function (a, b) { return a + b; }, 0);
+
+    var readingBars = rd.dailyMinutes.map(function (m, i) {
+      var cls = 'wb-col' + (m === 0 ? ' is-zero' : '') + (m === maxReading ? ' is-peak' : '') + (w.isCurrent && i === 6 ? ' is-today' : '');
+      var h = m === 0 ? 0 : Math.round(m / maxReading * 100);
+      return '<div class="' + cls + '" title="' + WEEK_DAYS_FULL[i] + ' · ' + (m === 0 ? '没有阅读' : m + ' 分钟') + '">' +
+        '<span class="wb-val">' + m + '</span>' +
+        '<div class="wb-track"><span class="wb-bar"' + (m === 0 ? '' : ' style="--h:' + h + '%"') + '></span></div>' +
+        '<span class="wb-day">' + WEEK_DAYS_FULL[i] + '</span></div>';
+    }).join('');
+
+    var taskBars = w.taskByDay.map(function (n, i) {
+      var cls = 'tb-col' + (n === 0 ? ' is-zero' : '') + (n === maxTask ? ' is-peak' : '');
+      var h = n === 0 ? 0 : Math.round(n / maxTask * 100);
+      return '<div class="' + cls + '">' +
+        '<span class="tb-val">' + n + '</span>' +
+        '<div class="tb-track"><span class="tb-bar"' + (n === 0 ? '' : ' style="--h:' + h + '%"') + '></span></div>' +
+        '<span class="tb-day">' + WEEK_DAYS_SHORT[i] + '</span></div>';
+    }).join('');
+
+    var projectSegs = w.taskByProject.map(function (p) {
+      return '<span style="width:' + (p.count / taskTotal * 100) + '%;background:' + p.color + '"></span>';
+    }).join('');
+    var projectLegend = w.taskByProject.map(function (p) {
+      return '<li class="legend-row"><span class="legend-dot" style="background:' + p.color + '"></span>' +
+        '<span class="legend-name">' + p.name + '</span>' +
+        '<span class="legend-count">' + p.count + ' <small>' + Math.round(p.count / taskTotal * 100) + '%</small></span></li>';
+    }).join('');
+
+    var bookList = rd.topBooks.map(function (b, i) {
+      var glyph = Array.from(b.title)[0] || '书';
+      return '<li class="book-item">' +
+        '<span class="book-index">0' + (i + 1) + '</span>' +
+        '<span class="book-cover" style="--cover-bg:' + b.bg + ';--cover-ink:' + b.ink + '" aria-hidden="true">' + glyph + '</span>' +
+        '<div><p class="book-title">' + b.title + '</p><p class="book-author">' + b.author + '</p></div>' +
+        '<span class="book-time">' + b.minutes + '<small>分</small></span></li>';
+    }).join('');
+
+    var weekNotes = w.notes.items.map(function (n) {
+      return '<li class="week-note-item"><span class="week-note-day">' + n.day + '</span>' +
+        '<div><p class="week-note-text">' + n.text + '</p><span class="week-note-meta">' + n.meta + '</span></div></li>';
+    }).join('');
+
+    var taskFoot = w.isComplete && w.previousCount !== null
+      ? '<b>较上一完整周 ' + (w.taskCount - w.previousCount >= 0 ? '+' : '') + (w.taskCount - w.previousCount) + ' 件</b> · 单日最多 ' + maxTask + ' 件'
+      : '截至今天 · 单日最多 ' + maxTask + ' 件';
+
+    var compareLine = '';
+    if (rd.compare !== null && rd.compare !== undefined) {
+      compareLine = '<span class="wecompare">微信读书 · 日均较上期 <span class="trend ' + (rd.compare >= 0 ? 'up' : 'down') + '">' + signedPct(rd.compare) + '</span></span>';
+    } else if (rd.prevTotalSeconds !== null) {
+      var localCompare = rd.prevTotalSeconds > 0 ? (rd.totalSeconds - rd.prevTotalSeconds) / rd.prevTotalSeconds : null;
+      compareLine = '<span>总时长较上一完整周 <span class="trend ' + (localCompare >= 0 ? 'up' : 'down') + '">' + signedPct(localCompare) + '</span></span>';
+    }
+
+    var prevDisabled = weeklyKey === 'current' ? '' : ' disabled';
+    var nextDisabled = weeklyKey === 'current' ? ' disabled' : '';
+
+    weeklyBody.innerHTML =
+      '<header class="hero">' +
+        '<div>' +
+          '<p class="eyebrow">' + w.eyebrow + '</p>' +
+          '<h1>' + w.heading + '</h1>' +
+          '<p class="hero-lede">' + w.ledeHtml + '</p>' +
+        '</div>' +
+        '<div class="week-side">' +
+          '<p class="week-range">' + w.rangeHtml + '</p>' +
+          '<div class="week-nav" aria-label="切换周">' +
+            '<button class="week-btn" type="button" data-go-week="prev"' + prevDisabled + '>← 上一周</button>' +
+            '<button class="week-btn" type="button" data-go-week="current"' + nextDisabled + '>下一周 →</button>' +
+          '</div>' +
+          '<p class="week-state">' + w.stateLine + '</p>' +
+        '</div>' +
+      '</header>' +
+
+      '<div class="week-stats" aria-label="周报数字摘要">' +
+        '<div class="week-stat"><span class="stat-label">完成任务</span>' +
+          '<span class="stat-value">' + w.taskCount + ' <small>件</small></span>' +
+          '<span class="stat-foot">' + taskFoot + '</span></div>' +
+        '<div class="week-stat"><span class="stat-label">阅读时长</span>' +
+          '<span class="stat-value">' + fmtMinutes(rd.totalSeconds) + '</span>' +
+          '<span class="stat-foot">日均 <b>' + avgMinutes + ' 分钟</b></span></div>' +
+        '<div class="week-stat"><span class="stat-label">阅读天数</span>' +
+          '<span class="stat-value">' + rd.readDays + ' <small>/ 7 天</small></span>' +
+          '<span class="stat-foot">最长的一天 <b>' + rd.dailyMinutes[longestIndex] + ' 分钟</b></span></div>' +
+        '<div class="week-stat"><span class="stat-label">随手记</span>' +
+          '<span class="stat-value">' + w.notes.count + ' <small>条</small></span>' +
+          '<span class="stat-foot">分布在 <b>' + w.notes.days + ' 天</b>里</span></div>' +
+      '</div>' +
+
+      '<div class="weekly-grid">' +
+        '<section class="card chart-card" aria-labelledby="week-chart-heading">' +
+          '<div class="card-head"><div><p class="kicker">阅读 · 每天的节奏</p>' +
+          '<h2 id="week-chart-heading">' + (w.isComplete ? '上一周' : '这一周') + '，读了多久</h2></div>' +
+          '<p class="section-meta">总计 <b>' + Math.round(rd.totalSeconds / 60) + ' 分钟</b><br>日均 <b>' + avgMinutes + ' 分钟</b></p></div>' +
+          '<div class="week-bars" role="img" aria-label="每日阅读分钟数：' + rd.dailyMinutes.map(function (m, i) { return WEEK_DAYS_FULL[i] + ' ' + m; }).join('，') + '">' + readingBars + '</div>' +
+          '<div class="chart-footline"><span>读得最久的是 <b>' + WEEK_DAYS_FULL[longestIndex] + ' · ' + maxReading + ' 分钟</b>。</span>' + compareLine + '</div>' +
+        '</section>' +
+
+        '<section class="card books-card" aria-labelledby="books-heading">' +
+          '<div class="card-head"><div><p class="kicker">微信读书</p><h2 id="books-heading">读得最多的三本</h2></div></div>' +
+          '<ol class="book-list">' + bookList + '</ol>' +
+        '</section>' +
+
+        '<section class="card projects-card" aria-labelledby="projects-heading">' +
+          '<div class="card-head"><div><p class="kicker">滴答清单</p>' +
+          '<h2 id="projects-heading">完成的 ' + w.taskCount + ' 件事</h2></div>' +
+          (w.isComplete && w.previousCount !== null ? '<span class="badge badge-plain">较上一完整周 ' + (w.taskCount - w.previousCount >= 0 ? '+' : '') + (w.taskCount - w.previousCount) + '</span>' : '<span class="badge badge-plain">截至今天</span>') +
+          '</div>' +
+          '<div class="task-rhythm"><p class="task-rhythm-label">每天完成</p>' +
+          '<div class="task-bars" role="img" aria-label="每天完成任务数：' + w.taskByDay.map(function (n, i) { return WEEK_DAYS_FULL[i] + ' ' + n; }).join('，') + '">' + taskBars + '</div></div>' +
+          '<div class="project-split" role="img" aria-label="按清单分布：' + w.taskByProject.map(function (p) { return p.name + ' ' + p.count + ' 件'; }).join('，') + '">' + projectSegs + '</div>' +
+          '<ul class="project-legend">' + projectLegend + '</ul>' +
+          '<details class="completed-details"><summary>看看完成的 ' + w.taskCount + ' 件事</summary>' +
+          '<ul class="completed-list">' + w.taskLog.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul></details>' +
+        '</section>' +
+
+        '<section class="card weekly-notes" aria-labelledby="week-notes-heading">' +
+          '<div class="card-head"><div><p class="kicker">flomo</p>' +
+          '<h2 id="week-notes-heading">' + (w.isComplete ? '上一周' : '这一周') + '，记下的</h2></div><span class="badge badge-plain">' + w.notes.count + ' 条</span></div>' +
+          '<ul class="week-note-list">' + weekNotes + '</ul>' +
+        '</section>' +
+      '</div>';
+  }
+
+  function fmtMinutes(totalSeconds) {
+    var total = Math.round(totalSeconds / 60);
+    var h = Math.floor(total / 60);
+    var m = total % 60;
+    if (h === 0) return m + ' 分钟';
+    return h + ' 小时' + (m ? ' ' + m + ' 分钟' : '');
+  }
+
+  weeklyBody.addEventListener('click', function (event) {
+    var btn = event.target.closest ? event.target.closest('[data-go-week]') : null;
+    if (!btn || btn.disabled) return;
+    weeklyKey = btn.dataset.goWeek;
+    renderWeekly();
+    window.scrollTo(0, 0);
+  });
+  renderWeekly();
+
+  document.querySelectorAll('[data-expand-list]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var scope = button.closest('[data-list-scope]');
+      if (!scope) return;
+      var expanded = button.getAttribute('aria-expanded') === 'true';
+      scope.querySelectorAll('.is-extra').forEach(function (item) { item.hidden = expanded; });
+      button.setAttribute('aria-expanded', String(!expanded));
+      button.textContent = expanded ? button.dataset.moreLabel : '收起';
+    });
   });
 
   var initial = location.hash.replace('#', '');
