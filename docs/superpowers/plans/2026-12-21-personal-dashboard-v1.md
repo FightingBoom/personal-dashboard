@@ -1,5 +1,7 @@
 # 个人看板 v1 Implementation Plan
 
+执行状态：已完成（2026-12-23，v1）。
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** 在本地交付一个只读的个人看板：今天 / 回顾 / 周报三个视图，聚合滴答清单、flomo、微信读书；含按天回顾快照、模块级错误隔离、demo 模式和可公开的干净仓库。
@@ -87,7 +89,7 @@ export interface ReviewData {
   readingToday: Module<ReadingSummary>; notesToday: Module<Memo[]>; review: Module<ReviewSnapshot>;
 }
 export interface WeeklyData {
-  weekStart: string; weekEnd: string; isComplete: boolean; isCurrent: boolean;
+  weekStart: string; weekEnd: string; todayDate: string; isComplete: boolean; isCurrent: boolean;
   tasks: Module<WeeklyTasks>; reading: Module<ReadingSummary>;
   notes: Module<{ count: number; memos: Memo[] }>;
 }
