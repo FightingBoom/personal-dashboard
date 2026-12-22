@@ -112,6 +112,8 @@ export interface ReviewData {
 export interface WeeklyData {
   weekStart: string;
   weekEnd: string;
+  /** The local "today" used for "截至" labels and isCurrent / isComplete. */
+  todayDate: string;
   isComplete: boolean;
   isCurrent: boolean;
   tasks: Module<WeeklyTasks>;

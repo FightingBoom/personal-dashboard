@@ -220,6 +220,7 @@ export function createBoardService(deps: BoardDeps): BoardService {
       const data: WeeklyData = {
         weekStart,
         weekEnd,
+        todayDate,
         isComplete,
         isCurrent,
         tasks,

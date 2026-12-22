@@ -1,0 +1,364 @@
+{
+  "date": "2026-12-20",
+  "completedTasks": {
+    "status": "ok",
+    "fetchedAt": "2026-12-20T13:40:00.000Z",
+    "data": {
+      "count": 6,
+      "tasks": [
+        {
+          "id": "c1",
+          "title": "晨间散步 20 分钟",
+          "project": {
+            "id": "life",
+            "name": "生活",
+            "color": "#c6a251"
+          },
+          "priority": 1,
+          "status": 2,
+          "dueAt": "2026-12-20T02:00:00.000Z",
+          "completedAt": "2026-12-20T00:10:00.000Z",
+          "isAllDay": false
+        },
+        {
+          "id": "c2",
+          "title": "预约年度体检",
+          "project": {
+            "id": "work",
+            "name": "工作",
+            "color": "#6688aa"
+          },
+          "priority": 1,
+          "status": 2,
+          "dueAt": "2026-12-20T02:00:00.000Z",
+          "completedAt": "2026-12-20T02:15:00.000Z",
+          "isAllDay": false
+        },
+        {
+          "id": "c3",
+          "title": "整理会议纪要",
+          "project": {
+            "id": "work",
+            "name": "工作",
+            "color": "#6688aa"
+          },
+          "priority": 3,
+          "status": 2,
+          "dueAt": "2026-12-20T02:00:00.000Z",
+          "completedAt": "2026-12-20T06:30:00.000Z",
+          "isAllDay": false
+        },
+        {
+          "id": "c4",
+          "title": "完成项目复盘",
+          "project": {
+            "id": "work",
+            "name": "工作",
+            "color": "#6688aa"
+          },
+          "priority": 5,
+          "status": 2,
+          "dueAt": "2026-12-20T02:00:00.000Z",
+          "completedAt": "2026-12-20T09:20:00.000Z",
+          "isAllDay": false
+        },
+        {
+          "id": "c5",
+          "title": "清理下载文件夹",
+          "project": {
+            "id": "work",
+            "name": "工作",
+            "color": "#6688aa"
+          },
+          "priority": 1,
+          "status": 2,
+          "dueAt": "2026-12-20T02:00:00.000Z",
+          "completedAt": "2026-12-20T11:30:00.000Z",
+          "isAllDay": false
+        },
+        {
+          "id": "c6",
+          "title": "读《人类简史》第三章",
+          "project": {
+            "id": "work",
+            "name": "工作",
+            "color": "#6688aa"
+          },
+          "priority": 3,
+          "status": 2,
+          "dueAt": "2026-12-20T02:00:00.000Z",
+          "completedAt": "2026-12-20T13:05:00.000Z",
+          "isAllDay": false
+        }
+      ]
+    }
+  },
+  "readingToday": {
+    "status": "ok",
+    "fetchedAt": "2026-12-20T13:40:00.000Z",
+    "data": {
+      "weekStart": "2026-12-14",
+      "weekEnd": "2026-12-20",
+      "totalSeconds": 11880,
+      "readDays": 6,
+      "dayAverageSeconds": 1680,
+      "todaySeconds": 2760,
+      "daily": [
+        {
+          "date": "2026-12-14",
+          "seconds": 720
+        },
+        {
+          "date": "2026-12-15",
+          "seconds": 0
+        },
+        {
+          "date": "2026-12-16",
+          "seconds": 1680
+        },
+        {
+          "date": "2026-12-17",
+          "seconds": 1320
+        },
+        {
+          "date": "2026-12-18",
+          "seconds": 2400
+        },
+        {
+          "date": "2026-12-19",
+          "seconds": 3000
+        },
+        {
+          "date": "2026-12-20",
+          "seconds": 2760
+        }
+      ],
+      "compare": 0.24,
+      "topBooks": [
+        {
+          "title": "人类简史",
+          "author": "尤瓦尔·赫拉利",
+          "seconds": 5520,
+          "readerLink": null
+        },
+        {
+          "title": "瓦尔登湖",
+          "author": "亨利·戴维·梭罗",
+          "seconds": 3240,
+          "readerLink": null
+        },
+        {
+          "title": "小王子",
+          "author": "安托万·德·圣-埃克苏佩里",
+          "seconds": 2460,
+          "readerLink": null
+        }
+      ],
+      "notesCount": 11,
+      "previousTotalSeconds": null
+    }
+  },
+  "notesToday": {
+    "status": "ok",
+    "fetchedAt": "2026-12-20T13:40:00.000Z",
+    "data": [
+      {
+        "id": "n1",
+        "contentHtml": "<p>把桌面收拾干净，泡了杯茶。</p>",
+        "tags": [
+          "思考"
+        ],
+        "createdAt": "2026-12-20T01:40:00.000Z",
+        "updatedAt": "2025-11-03T00:00:00.000Z",
+        "url": "https://v.flomoapp.com/mine/?memo_id=n1",
+        "wordCount": 20
+      },
+      {
+        "id": "n2",
+        "contentHtml": "<p>今天读到一个提醒：<mark>不必把每一个想法都变成待办</mark>。</p>",
+        "tags": [
+          "思考"
+        ],
+        "createdAt": "2026-12-20T13:15:00.000Z",
+        "updatedAt": "2025-11-03T00:00:00.000Z",
+        "url": "https://v.flomoapp.com/mine/?memo_id=n2",
+        "wordCount": 20
+      }
+    ]
+  },
+  "review": {
+    "status": "ok",
+    "fetchedAt": "2026-12-20T00:02:00.000Z",
+    "data": {
+      "date": "2026-12-20",
+      "fetchedAt": "2026-12-20T00:02:00.000Z",
+      "memos": [
+        {
+          "id": "m1",
+          "contentHtml": "<p>第 m1 条旧笔记</p>",
+          "tags": [
+            "思考"
+          ],
+          "createdAt": "2025-11-03T00:00:00.000Z",
+          "updatedAt": "2025-11-03T00:00:00.000Z",
+          "url": "https://v.flomoapp.com/mine/?memo_id=m1",
+          "wordCount": 20
+        },
+        {
+          "id": "m2",
+          "contentHtml": "<p>第 m2 条旧笔记</p>",
+          "tags": [
+            "思考"
+          ],
+          "createdAt": "2025-11-03T00:00:00.000Z",
+          "updatedAt": "2025-11-03T00:00:00.000Z",
+          "url": "https://v.flomoapp.com/mine/?memo_id=m2",
+          "wordCount": 20
+        },
+        {
+          "id": "m3",
+          "contentHtml": "<p>第 m3 条旧笔记</p>",
+          "tags": [
+            "思考"
+          ],
+          "createdAt": "2025-11-03T00:00:00.000Z",
+          "updatedAt": "2025-11-03T00:00:00.000Z",
+          "url": "https://v.flomoapp.com/mine/?memo_id=m3",
+          "wordCount": 20
+        },
+        {
+          "id": "m4",
+          "contentHtml": "<p>第 m4 条旧笔记</p>",
+          "tags": [
+            "思考"
+          ],
+          "createdAt": "2025-11-03T00:00:00.000Z",
+          "updatedAt": "2025-11-03T00:00:00.000Z",
+          "url": "https://v.flomoapp.com/mine/?memo_id=m4",
+          "wordCount": 20
+        },
+        {
+          "id": "m5",
+          "contentHtml": "<p>第 m5 条旧笔记</p>",
+          "tags": [
+            "思考"
+          ],
+          "createdAt": "2025-11-03T00:00:00.000Z",
+          "updatedAt": "2025-11-03T00:00:00.000Z",
+          "url": "https://v.flomoapp.com/mine/?memo_id=m5",
+          "wordCount": 20
+        },
+        {
+          "id": "m6",
+          "contentHtml": "<p>第 m6 条旧笔记</p>",
+          "tags": [
+            "思考"
+          ],
+          "createdAt": "2025-11-03T00:00:00.000Z",
+          "updatedAt": "2025-11-03T00:00:00.000Z",
+          "url": "https://v.flomoapp.com/mine/?memo_id=m6",
+          "wordCount": 20
+        },
+        {
+          "id": "m7",
+          "contentHtml": "<p>第 m7 条旧笔记</p>",
+          "tags": [
+            "思考"
+          ],
+          "createdAt": "2025-11-03T00:00:00.000Z",
+          "updatedAt": "2025-11-03T00:00:00.000Z",
+          "url": "https://v.flomoapp.com/mine/?memo_id=m7",
+          "wordCount": 20
+        },
+        {
+          "id": "m8",
+          "contentHtml": "<p>第 m8 条旧笔记</p>",
+          "tags": [
+            "思考"
+          ],
+          "createdAt": "2025-11-03T00:00:00.000Z",
+          "updatedAt": "2025-11-03T00:00:00.000Z",
+          "url": "https://v.flomoapp.com/mine/?memo_id=m8",
+          "wordCount": 20
+        },
+        {
+          "id": "m9",
+          "contentHtml": "<p>第 m9 条旧笔记</p>",
+          "tags": [
+            "思考"
+          ],
+          "createdAt": "2025-11-03T00:00:00.000Z",
+          "updatedAt": "2025-11-03T00:00:00.000Z",
+          "url": "https://v.flomoapp.com/mine/?memo_id=m9",
+          "wordCount": 20
+        },
+        {
+          "id": "m10",
+          "contentHtml": "<p>第 m10 条旧笔记</p>",
+          "tags": [
+            "思考"
+          ],
+          "createdAt": "2025-11-03T00:00:00.000Z",
+          "updatedAt": "2025-11-03T00:00:00.000Z",
+          "url": "https://v.flomoapp.com/mine/?memo_id=m10",
+          "wordCount": 20
+        },
+        {
+          "id": "m11",
+          "contentHtml": "<p>第 m11 条旧笔记</p>",
+          "tags": [
+            "思考"
+          ],
+          "createdAt": "2025-11-03T00:00:00.000Z",
+          "updatedAt": "2025-11-03T00:00:00.000Z",
+          "url": "https://v.flomoapp.com/mine/?memo_id=m11",
+          "wordCount": 20
+        },
+        {
+          "id": "m12",
+          "contentHtml": "<p>第 m12 条旧笔记</p>",
+          "tags": [
+            "思考"
+          ],
+          "createdAt": "2025-11-03T00:00:00.000Z",
+          "updatedAt": "2025-11-03T00:00:00.000Z",
+          "url": "https://v.flomoapp.com/mine/?memo_id=m12",
+          "wordCount": 20
+        },
+        {
+          "id": "m13",
+          "contentHtml": "<p>第 m13 条旧笔记</p>",
+          "tags": [
+            "思考"
+          ],
+          "createdAt": "2025-11-03T00:00:00.000Z",
+          "updatedAt": "2025-11-03T00:00:00.000Z",
+          "url": "https://v.flomoapp.com/mine/?memo_id=m13",
+          "wordCount": 20
+        },
+        {
+          "id": "m14",
+          "contentHtml": "<p>第 m14 条旧笔记</p>",
+          "tags": [
+            "思考"
+          ],
+          "createdAt": "2025-11-03T00:00:00.000Z",
+          "updatedAt": "2025-11-03T00:00:00.000Z",
+          "url": "https://v.flomoapp.com/mine/?memo_id=m14",
+          "wordCount": 20
+        },
+        {
+          "id": "m15",
+          "contentHtml": "<p>第 m15 条旧笔记</p>",
+          "tags": [
+            "思考"
+          ],
+          "createdAt": "2025-11-03T00:00:00.000Z",
+          "updatedAt": "2025-11-03T00:00:00.000Z",
+          "url": "https://v.flomoapp.com/mine/?memo_id=m15",
+          "wordCount": 20
+        }
+      ]
+    }
+  }
+}

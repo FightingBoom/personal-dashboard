@@ -1,0 +1,310 @@
+{
+  "date": "2026-12-20",
+  "tasks": {
+    "status": "ok",
+    "fetchedAt": "2026-12-20T00:05:00.000Z",
+    "data": {
+      "today": [
+        {
+          "id": "today-1",
+          "title": "整理本周的读书摘录",
+          "project": {
+            "id": "work",
+            "name": "工作",
+            "color": "#6688aa"
+          },
+          "priority": 3,
+          "status": 0,
+          "dueAt": "2026-12-20T02:00:00.000Z",
+          "completedAt": null,
+          "isAllDay": false
+        },
+        {
+          "id": "today-2",
+          "title": "给绿植浇水",
+          "project": {
+            "id": "work",
+            "name": "工作",
+            "color": "#6688aa"
+          },
+          "priority": 1,
+          "status": 0,
+          "dueAt": "2026-12-20T02:00:00.000Z",
+          "completedAt": null,
+          "isAllDay": true
+        },
+        {
+          "id": "today-3",
+          "title": "回复合作方的邮件",
+          "project": {
+            "id": "work",
+            "name": "工作",
+            "color": "#6688aa"
+          },
+          "priority": 5,
+          "status": 0,
+          "dueAt": "2026-12-20T08:30:00.000Z",
+          "completedAt": null,
+          "isAllDay": false
+        }
+      ],
+      "overdue": [
+        {
+          "id": "overdue-1",
+          "title": "把报销单交给 HR",
+          "project": {
+            "id": "work",
+            "name": "工作",
+            "color": "#6688aa"
+          },
+          "priority": 5,
+          "status": 0,
+          "dueAt": "2026-12-18T00:00:00.000Z",
+          "completedAt": null,
+          "isAllDay": false
+        }
+      ],
+      "completedCount": 0
+    }
+  },
+  "reading": {
+    "status": "ok",
+    "fetchedAt": "2026-12-20T00:05:00.000Z",
+    "data": {
+      "weekStart": "2026-12-14",
+      "weekEnd": "2026-12-20",
+      "totalSeconds": 11880,
+      "readDays": 6,
+      "dayAverageSeconds": 1680,
+      "todaySeconds": 2760,
+      "daily": [
+        {
+          "date": "2026-12-14",
+          "seconds": 720
+        },
+        {
+          "date": "2026-12-15",
+          "seconds": 0
+        },
+        {
+          "date": "2026-12-16",
+          "seconds": 1680
+        },
+        {
+          "date": "2026-12-17",
+          "seconds": 1320
+        },
+        {
+          "date": "2026-12-18",
+          "seconds": 2400
+        },
+        {
+          "date": "2026-12-19",
+          "seconds": 3000
+        },
+        {
+          "date": "2026-12-20",
+          "seconds": 2760
+        }
+      ],
+      "compare": 0.24,
+      "topBooks": [
+        {
+          "title": "人类简史",
+          "author": "尤瓦尔·赫拉利",
+          "seconds": 5520,
+          "readerLink": null
+        },
+        {
+          "title": "瓦尔登湖",
+          "author": "亨利·戴维·梭罗",
+          "seconds": 3240,
+          "readerLink": null
+        },
+        {
+          "title": "小王子",
+          "author": "安托万·德·圣-埃克苏佩里",
+          "seconds": 2460,
+          "readerLink": null
+        }
+      ],
+      "notesCount": 11,
+      "previousTotalSeconds": null
+    }
+  },
+  "review": {
+    "status": "ok",
+    "fetchedAt": "2026-12-20T00:02:00.000Z",
+    "data": {
+      "date": "2026-12-20",
+      "fetchedAt": "2026-12-20T00:02:00.000Z",
+      "memos": [
+        {
+          "id": "m1",
+          "contentHtml": "<p>第 m1 条旧笔记</p>",
+          "tags": [
+            "思考"
+          ],
+          "createdAt": "2025-11-03T00:00:00.000Z",
+          "updatedAt": "2025-11-03T00:00:00.000Z",
+          "url": "https://v.flomoapp.com/mine/?memo_id=m1",
+          "wordCount": 20
+        },
+        {
+          "id": "m2",
+          "contentHtml": "<p>第 m2 条旧笔记</p>",
+          "tags": [
+            "思考"
+          ],
+          "createdAt": "2025-11-03T00:00:00.000Z",
+          "updatedAt": "2025-11-03T00:00:00.000Z",
+          "url": "https://v.flomoapp.com/mine/?memo_id=m2",
+          "wordCount": 20
+        },
+        {
+          "id": "m3",
+          "contentHtml": "<p>第 m3 条旧笔记</p>",
+          "tags": [
+            "思考"
+          ],
+          "createdAt": "2025-11-03T00:00:00.000Z",
+          "updatedAt": "2025-11-03T00:00:00.000Z",
+          "url": "https://v.flomoapp.com/mine/?memo_id=m3",
+          "wordCount": 20
+        },
+        {
+          "id": "m4",
+          "contentHtml": "<p>第 m4 条旧笔记</p>",
+          "tags": [
+            "思考"
+          ],
+          "createdAt": "2025-11-03T00:00:00.000Z",
+          "updatedAt": "2025-11-03T00:00:00.000Z",
+          "url": "https://v.flomoapp.com/mine/?memo_id=m4",
+          "wordCount": 20
+        },
+        {
+          "id": "m5",
+          "contentHtml": "<p>第 m5 条旧笔记</p>",
+          "tags": [
+            "思考"
+          ],
+          "createdAt": "2025-11-03T00:00:00.000Z",
+          "updatedAt": "2025-11-03T00:00:00.000Z",
+          "url": "https://v.flomoapp.com/mine/?memo_id=m5",
+          "wordCount": 20
+        },
+        {
+          "id": "m6",
+          "contentHtml": "<p>第 m6 条旧笔记</p>",
+          "tags": [
+            "思考"
+          ],
+          "createdAt": "2025-11-03T00:00:00.000Z",
+          "updatedAt": "2025-11-03T00:00:00.000Z",
+          "url": "https://v.flomoapp.com/mine/?memo_id=m6",
+          "wordCount": 20
+        },
+        {
+          "id": "m7",
+          "contentHtml": "<p>第 m7 条旧笔记</p>",
+          "tags": [
+            "思考"
+          ],
+          "createdAt": "2025-11-03T00:00:00.000Z",
+          "updatedAt": "2025-11-03T00:00:00.000Z",
+          "url": "https://v.flomoapp.com/mine/?memo_id=m7",
+          "wordCount": 20
+        },
+        {
+          "id": "m8",
+          "contentHtml": "<p>第 m8 条旧笔记</p>",
+          "tags": [
+            "思考"
+          ],
+          "createdAt": "2025-11-03T00:00:00.000Z",
+          "updatedAt": "2025-11-03T00:00:00.000Z",
+          "url": "https://v.flomoapp.com/mine/?memo_id=m8",
+          "wordCount": 20
+        },
+        {
+          "id": "m9",
+          "contentHtml": "<p>第 m9 条旧笔记</p>",
+          "tags": [
+            "思考"
+          ],
+          "createdAt": "2025-11-03T00:00:00.000Z",
+          "updatedAt": "2025-11-03T00:00:00.000Z",
+          "url": "https://v.flomoapp.com/mine/?memo_id=m9",
+          "wordCount": 20
+        },
+        {
+          "id": "m10",
+          "contentHtml": "<p>第 m10 条旧笔记</p>",
+          "tags": [
+            "思考"
+          ],
+          "createdAt": "2025-11-03T00:00:00.000Z",
+          "updatedAt": "2025-11-03T00:00:00.000Z",
+          "url": "https://v.flomoapp.com/mine/?memo_id=m10",
+          "wordCount": 20
+        },
+        {
+          "id": "m11",
+          "contentHtml": "<p>第 m11 条旧笔记</p>",
+          "tags": [
+            "思考"
+          ],
+          "createdAt": "2025-11-03T00:00:00.000Z",
+          "updatedAt": "2025-11-03T00:00:00.000Z",
+          "url": "https://v.flomoapp.com/mine/?memo_id=m11",
+          "wordCount": 20
+        },
+        {
+          "id": "m12",
+          "contentHtml": "<p>第 m12 条旧笔记</p>",
+          "tags": [
+            "思考"
+          ],
+          "createdAt": "2025-11-03T00:00:00.000Z",
+          "updatedAt": "2025-11-03T00:00:00.000Z",
+          "url": "https://v.flomoapp.com/mine/?memo_id=m12",
+          "wordCount": 20
+        },
+        {
+          "id": "m13",
+          "contentHtml": "<p>第 m13 条旧笔记</p>",
+          "tags": [
+            "思考"
+          ],
+          "createdAt": "2025-11-03T00:00:00.000Z",
+          "updatedAt": "2025-11-03T00:00:00.000Z",
+          "url": "https://v.flomoapp.com/mine/?memo_id=m13",
+          "wordCount": 20
+        },
+        {
+          "id": "m14",
+          "contentHtml": "<p>第 m14 条旧笔记</p>",
+          "tags": [
+            "思考"
+          ],
+          "createdAt": "2025-11-03T00:00:00.000Z",
+          "updatedAt": "2025-11-03T00:00:00.000Z",
+          "url": "https://v.flomoapp.com/mine/?memo_id=m14",
+          "wordCount": 20
+        },
+        {
+          "id": "m15",
+          "contentHtml": "<p>第 m15 条旧笔记</p>",
+          "tags": [
+            "思考"
+          ],
+          "createdAt": "2025-11-03T00:00:00.000Z",
+          "updatedAt": "2025-11-03T00:00:00.000Z",
+          "url": "https://v.flomoapp.com/mine/?memo_id=m15",
+          "wordCount": 20
+        }
+      ]
+    }
+  }
+}
