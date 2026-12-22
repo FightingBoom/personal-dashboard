@@ -235,6 +235,11 @@
     box-shadow: 0 0 0 22px rgba(46, 93, 73, .025), 0 0 0 46px rgba(46, 93, 73, .02);
     pointer-events: none;
   }
+  .reading-zero-block { margin-top: 26px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+  .reading-zero-mark { width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; background: var(--green-tint); color: var(--green); font-family: var(--serif); font-size: 22px; }
+  .reading-zero-copy { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.9; }
+  .today-read-zero { margin: 26px 0 0; font-family: var(--serif); font-size: 36px; line-height: 1.2; }
+  .today-read-zero-meta { margin: 12px 0 0; color: rgba(248, 243, 232, .68); font-size: 12px; }
   .reading-total { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 7px; row-gap: 0; margin: 24px 0 2px; font-family: var(--serif); line-height: 1; }
   .reading-total .num { font-size: clamp(40px, 4.8vw, 58px); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
   .reading-total .unit { font-size: 14px; color: var(--muted); margin-right: 3px; }
@@ -404,6 +409,8 @@
   /* footer + toast */
   .site-footer { width: min(1180px, 100%); margin: 0 auto; padding: 0 32px 34px; color: var(--faint); font-size: 11px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; line-height: 1.7; }
   .site-footer b { color: var(--muted); font-weight: 600; }
+  .footer-link { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+  .footer-link:hover { color: var(--ink); }
   .toast {
     position: fixed; left: 50%; bottom: 26px; z-index: 50;
     transform: translate(-50%, 12px); opacity: 0; pointer-events: none;
@@ -499,8 +506,8 @@
     <header class="hero">
       <div>
         <p class="eyebrow">周日 · 12月20日</p>
-        <h1>早上好。</h1>
-        <p class="hero-lede">今天到期 <strong>3</strong> 件，还有 <strong>6</strong> 件逾期。今天才刚开始，慢慢来。</p>
+        <h1>今天。</h1>
+        <p class="hero-lede">今天到期 <strong>3</strong> 件，还有 <strong>6</strong> 件逾期。慢慢来。</p>
       </div>
       <svg class="hero-art" viewBox="0 0 196 162" fill="none" aria-hidden="true">
         <circle cx="124" cy="74" r="37" fill="#f0dcb3"/>
@@ -674,7 +681,7 @@
     <header class="hero">
       <div>
         <p class="eyebrow">周日 · 12月20日 · 夜</p>
-        <h1>晚上好。</h1>
+        <h1>回看今天。</h1>
         <p class="hero-lede">今天完成了 <strong>6</strong> 件事，读了 <strong>46</strong> 分钟，记下 <strong>2</strong> 条想法。</p>
       </div>
       <svg class="hero-art" viewBox="0 0 196 162" fill="none" aria-hidden="true">
@@ -812,8 +819,8 @@
 </main>
 
 <footer class="site-footer">
-  <span><b>静态原型 v1 · 12-22 修订</b> · 演示日期 2026-12-20（周日） · 今天为 08:05 快照，回顾 / 周报为 21:40 快照 · 全部为虚构演示数据</span>
-  <span>本地运行 · 只读 · 不含任何真实账号或个人信息</span>
+  <span><b>静态原型 v1 · 12-23 修订</b> · 演示日期 2026-12-20（周日） · 今天为 08:05 快照，回顾 / 周报为 21:40 快照 · 全部为虚构演示数据</span>
+  <span>本地运行 · 只读 · 不含任何真实账号或个人信息 · <a class="footer-link" href="?state=zero#today">零值状态预览</a></span>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1197,6 +1204,41 @@
       button.textContent = expanded ? button.dataset.moreLabel : '收起';
     });
   });
+
+  function applyZeroReadingState() {
+    var todayCard = document.querySelector('#view-today .reading-card');
+    if (todayCard) {
+      todayCard.querySelector('h2').textContent = '本周还没开始读';
+      ['reading-total', 'reading-sub', 'week-chart', 'chart-foot'].forEach(function (cls) {
+        var el = todayCard.querySelector('.' + cls);
+        if (el) el.hidden = true;
+      });
+      var block = document.createElement('div');
+      block.className = 'reading-zero-block';
+      block.innerHTML = '<div class="reading-zero-mark" aria-hidden="true">书</div>' +
+        '<p class="reading-zero-copy">新的一周，还没翻开书。<br>今天读一点，就算开张。</p>';
+      todayCard.appendChild(block);
+    }
+    var reviewCard = document.querySelector('#view-review .today-read-card');
+    if (reviewCard) {
+      ['.today-read-number', '.today-read-meta', '.today-read-topbook', '.read-share', '.read-share-caption'].forEach(function (sel) {
+        var el = reviewCard.querySelector(sel);
+        if (el) el.hidden = true;
+      });
+      var zero = document.createElement('p');
+      zero.className = 'today-read-zero';
+      zero.textContent = '今天还没读';
+      var zeroMeta = document.createElement('p');
+      zeroMeta.className = 'today-read-zero-meta';
+      zeroMeta.textContent = '本周还没开始读';
+      reviewCard.appendChild(zero);
+      reviewCard.appendChild(zeroMeta);
+      var reviewLede = document.querySelector('#view-review .hero-lede');
+      if (reviewLede) reviewLede.innerHTML = '今天完成了 <strong>6</strong> 件事，今天还没读，记下 <strong>2</strong> 条想法。';
+    }
+  }
+
+  if (new URLSearchParams(location.search).get('state') === 'zero') applyZeroReadingState();
 
   var initial = location.hash.replace('#', '');
   if (!views.some(function (v) { return v.dataset.view === initial; })) initial = 'today';
