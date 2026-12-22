@@ -13,13 +13,12 @@ const PRIORITY_CLASS: Record<Priority, string> = {
 };
 
 function ProjectTag({ task }: { task: Task }) {
-  if (!task.project) return null;
   return (
     <span
       className="project"
-      style={{ "--p-dot": task.project.color } as CSSProperties}
+      style={task.project ? ({ "--p-dot": task.project.color } as CSSProperties) : undefined}
     >
-      {task.project.name}
+      {task.project?.name ?? "未分类"}
     </span>
   );
 }

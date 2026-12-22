@@ -1100,11 +1100,14 @@
       : '截至今天 · 单日最多 ' + maxTask + ' 件';
 
     var compareLine = '';
-    if (rd.compare !== null && rd.compare !== undefined) {
-      compareLine = '<span class="wecompare">微信读书 · 日均较上期 <span class="trend ' + (rd.compare >= 0 ? 'up' : 'down') + '">' + signedPct(rd.compare) + '</span></span>';
-    } else if (rd.prevTotalSeconds !== null) {
+    if (w.isComplete && rd.prevTotalSeconds !== null && rd.prevTotalSeconds !== undefined) {
       var localCompare = rd.prevTotalSeconds > 0 ? (rd.totalSeconds - rd.prevTotalSeconds) / rd.prevTotalSeconds : null;
-      compareLine = '<span>总时长较上一完整周 <span class="trend ' + (localCompare >= 0 ? 'up' : 'down') + '">' + signedPct(localCompare) + '</span></span>';
+      compareLine += '<span>总时长较上一完整周 ' + (localCompare === null
+        ? '—'
+        : '<span class="trend ' + (localCompare >= 0 ? 'up' : 'down') + '">' + signedPct(localCompare) + '</span>') + '</span>';
+    }
+    if (rd.compare !== null && rd.compare !== undefined) {
+      compareLine += '<span class="wecompare">微信读书 · 日均较上期 <span class="trend ' + (rd.compare >= 0 ? 'up' : 'down') + '">' + signedPct(rd.compare) + '</span></span>';
     }
 
     var prevDisabled = weeklyKey === 'current' ? '' : ' disabled';

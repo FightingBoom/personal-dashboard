@@ -188,6 +188,7 @@ describe("board service — today", () => {
     expect(dida.listOpen).toHaveBeenCalledTimes(1);
     await board.today({ refresh: true });
     expect(dida.listOpen).toHaveBeenCalledTimes(2);
+    expect(flomo.getDailyReview).toHaveBeenCalledTimes(1);
   });
 
   it("rejects a malformed date with BadInputError", async () => {

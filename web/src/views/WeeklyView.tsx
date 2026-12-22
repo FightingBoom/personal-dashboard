@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { formatDuration } from "../../../shared/format";
 import type { ReadingSummary, Task, WeeklyData } from "../../../shared/types";
 import { ModulePanel } from "../components/ModulePanel";
-import { ViewError, ViewSkeleton } from "../components/ViewStates";
+import { InlineError, ViewError, ViewSkeleton } from "../components/ViewStates";
 import { addDays } from "../lib/date";
 import { WEEKDAY_LONG, pctText } from "../lib/presentation";
 import type { ViewProps } from "../lib/view-props";
@@ -137,16 +137,16 @@ export function WeeklyView({
     ? readingData.daily.indexOf(readLongestDay)
     : 0;
 
-  const readingCompare: number | null =
-    readingData?.compare ??
-    (data.isComplete && readingData?.previousTotalSeconds
-      ? (readingData.totalSeconds - readingData.previousTotalSeconds) / readingData.previousTotalSeconds
-      : null);
-
-  const readingCompareText =
-    readingData?.compare !== null && readingData?.compare !== undefined
-      ? "微信读书 · 日均较上期"
-      : "总时长较上一完整周";
+  const wereadCompare = readingData?.compare ?? null;
+  const hasLocalCompare =
+    data.isComplete &&
+    readingData?.previousTotalSeconds !== null &&
+    readingData?.previousTotalSeconds !== undefined;
+  const localReadingCompare =
+    hasLocalCompare && readingData && readingData.previousTotalSeconds! > 0
+      ? (readingData.totalSeconds - readingData.previousTotalSeconds!) /
+        readingData.previousTotalSeconds!
+      : null;
 
   const ledeParts: string[] = [];
   if (taskData) ledeParts.push(`完成了 ${taskData.count} 件事`);
@@ -154,6 +154,7 @@ export function WeeklyView({
 
   return (
     <section className="view" id="view-weekly" role="tabpanel" aria-labelledby="tab-weekly">
+      {error && <InlineError message={error} onRetry={onRetry} />}
       <header className="hero">
         <div>
           <p className="eyebrow">
@@ -248,11 +249,23 @@ export function WeeklyView({
                     </b>
                     。
                   </span>
-                  {readingCompare !== null && (
+                  {hasLocalCompare && (
                     <span>
-                      {readingCompareText}{" "}
-                      <span className={`trend ${readingCompare >= 0 ? "up" : "down"}`}>
-                        {pctText(readingCompare)}
+                      总时长较上一完整周{" "}
+                      {localReadingCompare === null ? (
+                        "—"
+                      ) : (
+                        <span className={`trend ${localReadingCompare >= 0 ? "up" : "down"}`}>
+                          {pctText(localReadingCompare)}
+                        </span>
+                      )}
+                    </span>
+                  )}
+                  {wereadCompare !== null && (
+                    <span className="wecompare">
+                      微信读书 · 日均较上期{" "}
+                      <span className={`trend ${wereadCompare >= 0 ? "up" : "down"}`}>
+                        {pctText(wereadCompare)}
                       </span>
                     </span>
                   )}

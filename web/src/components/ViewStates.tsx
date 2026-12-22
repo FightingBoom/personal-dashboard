@@ -25,3 +25,14 @@ export function ViewError({ message, onRetry }: { message: string; onRetry: () =
     </div>
   );
 }
+
+export function InlineError({ message, onRetry }: { message: string; onRetry: () => void }) {
+  return (
+    <div className="inline-error" role="alert">
+      <span>刷新失败：{message}</span>
+      <button className="retry-btn" type="button" onClick={onRetry}>
+        重试
+      </button>
+    </div>
+  );
+}

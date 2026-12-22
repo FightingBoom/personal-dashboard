@@ -78,4 +78,24 @@ describe("flomo source", () => {
     });
     await expect(createFlomoSource(caller).getDailyReview()).rejects.toBeInstanceOf(SourceError);
   });
+
+  it("rejects malformed payloads instead of locking in an empty review", async () => {
+    const notJson = makeCaller(() => ({ content: [{ type: "text", text: "this is not json" }] })).caller;
+    await expect(createFlomoSource(notJson).getDailyReview()).rejects.toBeInstanceOf(SourceError);
+
+    const badShape = makeCaller(() => toolResult({ unexpected: true })).caller;
+    await expect(createFlomoSource(badShape).getMemosBetween("2026-12-14", "2026-12-20"))
+      .rejects.toBeInstanceOf(SourceError);
+  });
+
+  it("falls back to structuredContent when the text block is unusable", async () => {
+    const caller = makeCaller(() => ({
+      content: [{ type: "text", text: "not json" }],
+      structuredContent: {
+        memos: [{ id: "a", content: "valid", created_at: "2026-12-20T01:00:00+08:00" }],
+      },
+    })).caller;
+    const memos = await createFlomoSource(caller).getDailyReview();
+    expect(memos.map((m) => m.id)).toEqual(["a"]);
+  });
 });

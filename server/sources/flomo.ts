@@ -48,13 +48,15 @@ function parseToolJson(result: unknown): unknown {
     try {
       return JSON.parse(text);
     } catch {
-      return null;
+      // Some MCP servers put the same payload in structuredContent even when
+      // their text block is malformed. Try that before giving up.
     }
   }
   if (result && typeof result === "object" && "structuredContent" in result) {
-    return (result as { structuredContent?: unknown }).structuredContent;
+    const structured = (result as { structuredContent?: unknown }).structuredContent;
+    if (structured !== undefined && structured !== null) return structured;
   }
-  return null;
+  throw new SourceError("flomo", "flomo 返回格式异常，请稍后再试。");
 }
 
 function memosFromPayload(payload: unknown): RawMemo[] {
@@ -62,7 +64,7 @@ function memosFromPayload(payload: unknown): RawMemo[] {
   if (payload && typeof payload === "object" && Array.isArray((payload as { memos?: unknown }).memos)) {
     return (payload as { memos: RawMemo[] }).memos;
   }
-  return [];
+  throw new SourceError("flomo", "flomo 返回格式异常，请稍后再试。");
 }
 
 function normalizeMemo(raw: RawMemo): Memo {

@@ -100,4 +100,19 @@ describe("TodayView", () => {
     render(<TodayView {...props(data)} />);
     expect(screen.getByText("今天没有到期任务")).toBeTruthy();
   });
+
+  it("shows 未分类 when a task has no project", () => {
+    const data = makeTodayData();
+    if (data.tasks.status !== "ok") throw new Error("fixture expected ok");
+    data.tasks = {
+      ...data.tasks,
+      data: {
+        ...data.tasks.data,
+        today: [makeTask("no-project", { title: "无项目任务", project: null })],
+        overdue: [],
+      },
+    };
+    render(<TodayView {...props(data)} />);
+    expect(screen.getByText("未分类")).toBeTruthy();
+  });
 });

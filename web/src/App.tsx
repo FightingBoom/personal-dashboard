@@ -97,7 +97,11 @@ export default function App() {
 
   useEffect(() => {
     function onHashChange() {
-      const next = viewFromHash(window.location.hash);
+      const hashId = window.location.hash.slice(1);
+      // Fragment links such as the skip link (#main) must not masquerade as
+      // an unknown view and throw the user back to Today.
+      if (!(VIEW_IDS as readonly string[]).includes(hashId)) return;
+      const next = hashId as ViewId;
       setData(null);
       setError(null);
       if (next === "weekly") setWeeklyWeekStart(undefined);
@@ -161,7 +165,14 @@ export default function App() {
 
   return (
     <>
-      <a className="skip-link" href="#main">
+      <a
+        className="skip-link"
+        href="#main"
+        onClick={(event) => {
+          event.preventDefault();
+          document.getElementById("main")?.focus();
+        }}
+      >
         跳到内容
       </a>
       <header className="topbar">
@@ -216,7 +227,7 @@ export default function App() {
         </div>
       </header>
 
-      <main id="main">
+      <main id="main" tabIndex={-1}>
         {view === "today" && (
           <TodayView
             data={data as TodayData | null}

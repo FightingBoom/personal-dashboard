@@ -79,4 +79,28 @@ describe("loadOrCaptureReview", () => {
     ).rejects.toThrow("flomo unavailable");
     expect(await store.read("2026-12-20")).toBeNull();
   });
+
+  it("shares one in-flight capture across concurrent first loads", async () => {
+    const dir = await tempDir();
+    const store = createReviewSnapshotStore(dir);
+    let release!: () => void;
+    const gate = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const fetchMemos = vi.fn(async () => {
+      await gate;
+      return [memo];
+    });
+    const now = () => new Date("2026-12-20T02:00:00.000Z");
+
+    const first = loadOrCaptureReview({ date: "2026-12-20", store, fetchMemos, now });
+    const second = loadOrCaptureReview({ date: "2026-12-20", store, fetchMemos, now });
+    await vi.waitFor(() => expect(fetchMemos).toHaveBeenCalledTimes(1));
+    release();
+
+    const [a, b] = await Promise.all([first, second]);
+    expect(a).toEqual(b);
+    expect(fetchMemos).toHaveBeenCalledTimes(1);
+    expect(await store.read("2026-12-20")).toEqual(a);
+  });
 });

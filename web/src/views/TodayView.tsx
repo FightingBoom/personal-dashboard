@@ -3,7 +3,7 @@ import { ModulePanel } from "../components/ModulePanel";
 import { ReadingCard } from "../components/ReadingCard";
 import { ReviewSection } from "../components/ReviewSection";
 import { CappedTaskList } from "../components/TaskRow";
-import { ViewError, ViewSkeleton } from "../components/ViewStates";
+import { InlineError, ViewError, ViewSkeleton } from "../components/ViewStates";
 import { chineseDate } from "../lib/presentation";
 import type { ViewProps } from "../lib/view-props";
 
@@ -46,6 +46,7 @@ export function TodayView({
       role="tabpanel"
       aria-labelledby="tab-today"
     >
+      {error && <InlineError message={error} onRetry={onRetry} />}
       <header className="hero">
         <div>
           <p className="eyebrow">{chineseDate(data.date)}</p>

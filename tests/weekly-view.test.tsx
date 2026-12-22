@@ -51,13 +51,14 @@ describe("WeeklyView", () => {
     if (data.tasks.status !== "ok") throw new Error("fixture expected ok");
     data.tasks.data.previousCount = 5;
     if (data.reading.status !== "ok") throw new Error("fixture expected ok");
-    data.reading.data.compare = null;
     data.reading.data.previousTotalSeconds = 145 * 60;
 
     const { container } = render(<WeeklyView {...props(data)} />);
     expect(container.textContent).toContain("完整周");
     expect(container.textContent).toContain("较上一完整周");
     expect(container.textContent).toContain("总时长较上一完整周");
+    expect(container.textContent).toContain("↑ 37%");
+    expect(container.textContent).toContain("微信读书 · 日均较上期");
     const next = screen.getByRole("button", { name: /下一周/ }) as HTMLButtonElement;
     expect(next.disabled).toBe(false);
   });
@@ -72,5 +73,6 @@ describe("WeeklyView", () => {
     const { container } = render(<WeeklyView {...props(data)} />);
     expect(container.textContent).not.toContain("NaN");
     expect(container.textContent).not.toContain("Infinity");
+    expect(container.textContent).toContain("总时长较上一完整周 —");
   });
 });

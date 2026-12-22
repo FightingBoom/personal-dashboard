@@ -4,7 +4,7 @@ import type { ReviewData } from "../../../shared/types";
 import { ModulePanel } from "../components/ModulePanel";
 import { ReviewSection } from "../components/ReviewSection";
 import { CappedTaskList } from "../components/TaskRow";
-import { ViewError, ViewSkeleton } from "../components/ViewStates";
+import { InlineError, ViewError, ViewSkeleton } from "../components/ViewStates";
 import { chineseDate, localHm } from "../lib/presentation";
 import type { ViewProps } from "../lib/view-props";
 
@@ -74,6 +74,7 @@ export function ReviewView({
       role="tabpanel"
       aria-labelledby="tab-review"
     >
+      {error && <InlineError message={error} onRetry={onRetry} />}
       <header className="hero">
         <div>
           <p className="eyebrow">{chineseDate(data.date)} · 夜</p>
