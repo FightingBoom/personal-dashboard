@@ -46,6 +46,30 @@ describe("WeeklyView", () => {
     expect(p.onWeekChange).toHaveBeenCalledWith("2026-12-07");
   });
 
+  it("labels an older week by how many weeks ago it is, not always 上一周", () => {
+    const previous = makeWeeklyData({
+      weekStart: "2026-12-07",
+      weekEnd: "2026-12-13",
+      isComplete: true,
+      isCurrent: false,
+    });
+    const first = render(<WeeklyView {...props(previous)} />);
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("上一周。");
+    expect(screen.getByRole("heading", { name: "上一周，读了多久" })).toBeTruthy();
+    first.unmount();
+
+    const older = makeWeeklyData({
+      weekStart: "2026-11-30",
+      weekEnd: "2026-12-06",
+      isComplete: true,
+      isCurrent: false,
+    });
+    render(<WeeklyView {...props(older)} />);
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("2 周前。");
+    expect(screen.getByRole("heading", { name: "2 周前，读了多久" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "2 周前，记下的" })).toBeTruthy();
+  });
+
   it("shows local comparisons only for a completed week", () => {
     const data = makeWeeklyData({ isComplete: true, isCurrent: false });
     if (data.tasks.status !== "ok") throw new Error("fixture expected ok");

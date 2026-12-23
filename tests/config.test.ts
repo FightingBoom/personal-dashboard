@@ -26,9 +26,14 @@ describe("config", () => {
     expect(fromFile.wereadKey).toBe("file-key");
     expect(fromFile.port).toBe(4999);
 
+    const withDataDir = buildConfig({}, { DASHBOARD_DATA_DIR: "file-data" });
+    expect(withDataDir.dataDir).toBe("file-data");
+    expect(buildConfig({ DASHBOARD_DATA_DIR: "process-data" }, { DASHBOARD_DATA_DIR: "file-data" }).dataDir).toBe("process-data");
+
     const overridden = buildConfig({ WEREAD_API_KEY: "process-key", PORT: "5001" }, { WEREAD_API_KEY: "file-key" });
     expect(overridden.wereadKey).toBe("process-key");
     expect(overridden.port).toBe(5001);
+    expect(buildConfig({}, {}).dataDir).toBeNull();
   });
 
   it("falls back to a safe default port for invalid values", () => {

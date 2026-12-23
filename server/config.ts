@@ -10,6 +10,7 @@ export interface AppConfig {
   wereadKey: string | null;
   flomoToken: string | null;
   flomoMcpUrl: string;
+  dataDir: string | null;
 }
 
 const DEFAULTS = {
@@ -56,6 +57,7 @@ export function buildConfig(env: NodeJS.ProcessEnv, fileEnv: Record<string, stri
     wereadKey: pick(env, fileEnv, "WEREAD_API_KEY") ?? null,
     flomoToken: pick(env, fileEnv, "flomo_mcp_token") ?? null,
     flomoMcpUrl: pick(env, fileEnv, "FLOMO_MCP_URL") ?? DEFAULTS.flomoMcpUrl,
+    dataDir: pick(env, fileEnv, "DASHBOARD_DATA_DIR") ?? null,
   };
 }
 

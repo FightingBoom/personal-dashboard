@@ -113,6 +113,7 @@ export function toDidaTime(iso: string): string; // "YYYY-MM-DDTHH:mm:ss+0000"�
 export interface AppConfig {
   port: number; timeZone: string; didaBin: string;
   wereadKey: string | null; flomoToken: string | null; flomoMcpUrl: string;
+  dataDir: string | null;
 }
 export function parseEnvFile(text: string): Record<string, string>;
 export function buildConfig(env: NodeJS.ProcessEnv, fileEnv: Record<string, string>): AppConfig;
@@ -405,7 +406,7 @@ export function createApp(deps: { board: BoardService; config: AppConfig; static
   - Host 校验：不用 `localhost`/`127.0.0.1` 的 Host 返回 403；开发时 Vite proxy 的 changeOrigin 要把它变成 `127.0.0.1:4317`。
   - production 时 `createApp` 的 `staticDir` 挂 `@hono/node-server/serve-static`，非 `/api/*` fallback 到 `index.html`（SPA）；找不到 dist 时给出清楚 console 提示而不是崩。
 - `server/index.ts`：创建 `loadConfig()`、真实 `dida/weread/flomo/snapshots` 依赖、`createBoardService`、`createApp`，`serve({fetch: app.fetch, hostname:"127.0.0.1", port: config.port})`；日志只打印 URL，不打印凭据。
-- `server/index.ts` 的本地数据目录：`path.resolve(process.env.DASHBOARD_DATA_DIR ?? "data")`；测试和 demo 不写真实 `data/`。
+- `server/index.ts` 的本地数据目录：`path.resolve(repoRoot, config.dataDir ?? "data")`；`DASHBOARD_DATA_DIR` 与其它变量一样走 `process.env` → 仓库 `.env` → `~/.env` 的配置优先级；测试和 demo 不写真实 `data/`。
 - **注意**：日期边界的错误可能在多数实现里差 8 小时；Task 1/2 的测试已固定。
 
 **Steps:**

@@ -14,7 +14,7 @@ const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."
 const config = loadConfig();
 const production = process.env.NODE_ENV === "production";
 const staticDir = production ? path.join(repoRoot, "dist", "web") : undefined;
-const dataDir = path.resolve(process.env.DASHBOARD_DATA_DIR ?? path.join(repoRoot, "data"));
+const dataDir = path.resolve(repoRoot, config.dataDir ?? "data");
 
 let board: BoardService;
 

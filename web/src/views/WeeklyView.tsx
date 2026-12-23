@@ -3,7 +3,7 @@ import { formatDuration } from "../../../shared/format";
 import type { ReadingSummary, Task, WeeklyData } from "../../../shared/types";
 import { ModulePanel } from "../components/ModulePanel";
 import { InlineError, ViewError, ViewSkeleton } from "../components/ViewStates";
-import { addDays } from "../lib/date";
+import { addDays, weekStartOf } from "../lib/date";
 import { WEEKDAY_LONG, pctText } from "../lib/presentation";
 import type { ViewProps } from "../lib/view-props";
 
@@ -37,6 +37,16 @@ function taskFoot(data: WeeklyData, taskData: { count: number; byDay: number[]; 
 
 function taskLogText(task: Task): string {
   return task.title;
+}
+
+function weekLabel(data: WeeklyData): string {
+  if (data.isCurrent) return "这一周";
+  const weeksAgo = Math.round(
+    (Date.parse(weekStartOf(data.todayDate)) - Date.parse(data.weekStart)) / (7 * 86_400_000),
+  );
+  if (weeksAgo === 1) return "上一周";
+  if (weeksAgo > 1) return `${weeksAgo} 周前`;
+  return "这一周";
 }
 
 function WeeklyReadingBars({ reading }: { reading: ReadingSummary }) {
@@ -151,6 +161,7 @@ export function WeeklyView({
   const ledeParts: string[] = [];
   if (taskData) ledeParts.push(`完成了 ${taskData.count} 件事`);
   if (readingData) ledeParts.push(`读了 ${formatDuration(readingData.totalSeconds)}`);
+  const weekTitle = weekLabel(data);
 
   return (
     <section className="view" id="view-weekly" role="tabpanel" aria-labelledby="tab-weekly">
@@ -160,9 +171,9 @@ export function WeeklyView({
           <p className="eyebrow">
             {data.isComplete ? "周报 · 完整周" : `本周周报 · 截至 ${data.todayDate.slice(5)}`}
           </p>
-          <h1>{data.isComplete ? "上一周。" : "这一周。"}</h1>
+          <h1>{weekTitle}。</h1>
           <p className="hero-lede">
-            {ledeParts.length > 0 ? `${ledeParts.join("，")}。` : "这一周的数据暂时没有全部拿到。"}
+            {ledeParts.length > 0 ? `${ledeParts.join("，")}。` : `${weekTitle}的数据暂时没有全部拿到。`}
           </p>
         </div>
         <div className="week-side">
@@ -231,7 +242,7 @@ export function WeeklyView({
                   <div>
                     <p className="kicker">阅读 · 每天的节奏</p>
                     <h2 id="week-chart-heading">
-                      {data.isComplete ? "上一周" : "这一周"}，读了多久
+                      {weekTitle}，读了多久
                     </h2>
                   </div>
                   <p className="section-meta">
@@ -382,13 +393,13 @@ export function WeeklyView({
                   <div>
                     <p className="kicker">flomo</p>
                     <h2 id="week-notes-heading">
-                      {data.isComplete ? "上一周" : "这一周"}，记下的
+                      {weekTitle}，记下的
                     </h2>
                   </div>
                   <span className="badge badge-plain">{notes.count} 条</span>
                 </div>
                 {notes.memos.length === 0 ? (
-                  <p className="list-empty">这一周还没有记 flomo。</p>
+                  <p className="list-empty">还没有记 flomo。</p>
                 ) : (
                   <ul className="week-note-list">
                     {notes.memos.slice(0, 5).map((memo) => (
